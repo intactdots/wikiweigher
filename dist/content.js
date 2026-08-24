@@ -1053,7 +1053,7 @@
   }
 
   var STORE_ID = "liepeplciapidcddoaihbemdhgijceja";
-  var AMO_SLUG = "";
+  var AMO_SLUG = "wikiweigher";
   var RATE_DEFAULTS = { runs: 0, next: 5, done: false };
   function num(v2, fb) {
     return typeof v2 === "number" && isFinite(v2) ? v2 : fb;
