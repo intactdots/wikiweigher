@@ -1,5 +1,5 @@
 export const STORE_ID = 'liepeplciapidcddoaihbemdhgijceja';
-export const AMO_SLUG = '';
+export const AMO_SLUG = 'wikiweigher';
 export const RATE_DEFAULTS = { runs: 0, next: 5, done: false };
 
 function num(v, fb) {

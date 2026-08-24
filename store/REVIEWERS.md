@@ -48,8 +48,7 @@ Nothing else is altered. The extension API is read through `src/core/ext.js`, wh
 The same source builds the Chrome and Firefox packages, so `src/core/rate.js` carries a branch
 for each store's review page. `src/core/ext.js` decides which applies by checking whether
 `runtime.getURL('')` returns a `moz-extension://` URL, so the Chrome branch never runs on
-Firefox. The Firefox review link is empty until the add-on has a listing slug, so this build
-shows no rating prompt and no rating link at all.
+Firefox. On Firefox the review link points at the add-on's own AMO listing.
 
 ## Testing
 

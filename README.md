@@ -55,7 +55,7 @@ exists in every language with identical content.
 | Browser | Install from | Status |
 | --- | --- | --- |
 | <img src="docs/browsers/chrome.svg" width="18" height="18" alt="Chrome"> Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Published, v1.0.0 |
-| <img src="docs/browsers/firefox.svg" width="18" height="18" alt="Firefox"> Firefox | Firefox Add-ons | In review |
+| <img src="docs/browsers/firefox.svg" width="18" height="18" alt="Firefox"> Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/wikiweigher/) | Published, v1.0.0 |
 | <img src="docs/browsers/edge.svg" width="18" height="18" alt="Edge"> Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works after allowing extensions from other stores |
 | <img src="docs/browsers/brave.svg" width="18" height="18" alt="Brave"> Brave, <img src="docs/browsers/vivaldi.svg" width="18" height="18" alt="Vivaldi"> Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works as is |
 | <img src="docs/browsers/opera.svg" width="18" height="18" alt="Opera"> Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Needs Opera's Install Chrome Extensions add-on |
