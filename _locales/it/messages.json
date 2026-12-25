@@ -33,25 +33,16 @@
     "message": "Meglio documentato"
   },
   "completeness": {
-    "message": "Completezza"
-  },
-  "depthEssential": {
-    "message": "Essenziale"
-  },
-  "depthStandard": {
-    "message": "Standard"
-  },
-  "depthThorough": {
-    "message": "Approfondito"
+    "message": "Lingue da misurare"
   },
   "fineWeight": {
-    "message": "Peso fine"
+    "message": "Proporzione esatta"
   },
   "axisSources": {
     "message": "Fonti"
   },
   "axisDepth": {
-    "message": "Profondità"
+    "message": "Lunghezza"
   },
   "theme": {
     "message": "Tema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Mostra sulle voci di Wikipedia"
   },
-  "allSettings": {
-    "message": "Tutte le impostazioni"
+  "menuSettings": {
+    "message": "Impostazioni"
+  },
+  "menuTutorial": {
+    "message": "Tutorial"
+  },
+  "mailByHand": {
+    "message": "Nessuna app di posta? Invia il file a:"
   },
   "reportBug": {
     "message": "Segnala un bug"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Valuta"
   },
-  "sourceAndIssues": {
-    "message": "Codice e segnalazioni"
-  },
   "whatsNew": {
     "message": "Novità"
   },
   "whatGetsSent": {
-    "message": "Cosa viene inviato"
+    "message": "Vedi cosa contiene il file"
+  },
+  "cmdOpenPopup": {
+    "message": "Apri il pannello di Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Attiva o disattiva Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Lunghezza rispetto alle fonti"
+  },
+  "ssRanking": {
+    "message": "Come Wikiweigher sceglie la lingua migliore."
+  },
+  "ssDisplay": {
+    "message": "Tema, colore d’accento e lingua della scheda."
+  },
+  "ssReading": {
+    "message": "Le lingue che leggi e dove compare la scheda."
+  },
+  "ssSupport": {
+    "message": "Cosa è successo nell’ultima analisi e come segnalare un problema."
+  },
+  "ssAbout": {
+    "message": "Versione, link e novità."
+  },
+  "noteCompleteness": {
+    "message": "Quante versioni linguistiche vengono contate con precisione. Di più richiede più tempo."
+  },
+  "noteCardLanguage": {
+    "message": "La lingua delle etichette della scheda."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Se la versione migliore è in un’altra lingua, la scheda propone una traduzione."
+  },
+  "noteDrag": {
+    "message": "Trascina la scheda dall’intestazione per spostarla - ricorda dove l’hai lasciata."
+  },
+  "noteReportPrivacy": {
+    "message": "Nessun indirizzo di pagina e nessuna cronologia di lettura. Il file per GitHub omette anche il nome della voce."
+  },
+  "noteSettingsData": {
+    "message": "L’importazione controlla ogni valore prima di applicarlo."
+  },
+  "confirmReset": {
+    "message": "Ripristinare tutte le impostazioni di Wikiweigher ai valori predefiniti?"
+  },
+  "msgExported": {
+    "message": "Esportato"
+  },
+  "msgImported": {
+    "message": "Importato"
+  },
+  "msgReset": {
+    "message": "Predefiniti ripristinati"
+  },
+  "msgBadFile": {
+    "message": "File di impostazioni non valido"
+  },
+  "msgNoClipboard": {
+    "message": "Impossibile accedere agli appunti"
+  },
+  "noteReportPick": {
+    "message": "Salviamo un file di segnalazione. Tu lo alleghi."
+  },
+  "wayGithub": {
+    "message": "Apri una issue su GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Pubblico: tutti possono vedere la segnalazione e il file. Serve un account GitHub."
+  },
+  "wayEmail": {
+    "message": "Scrivici un’e-mail"
+  },
+  "wayEmailNote": {
+    "message": "Privato. Nessun account necessario."
+  },
+  "cardLangAuto": {
+    "message": "Automatico - la lingua del browser"
+  },
+  "aboutBlurb": {
+    "message": "Trova la lingua che copre meglio la tua voce di Wikipedia."
+  },
+  "weightMix": {
+    "message": "$1% lunghezza / $2% fonti"
+  },
+  "addLanguage": {
+    "message": "Aggiungi lingua"
+  },
+  "removeLanguage": {
+    "message": "Rimuovi $1"
+  },
+  "preview": {
+    "message": "Anteprima"
+  },
+  "reportSaved": {
+    "message": "Segnalazione salvata"
+  },
+  "attachMail": {
+    "message": "Trascinala da Download nell’email, poi invia."
+  },
+  "attachIssue": {
+    "message": "Trascinala da Download nel modulo, poi invia."
+  },
+  "sourceCode": {
+    "message": "Codice sorgente"
+  },
+  "madeBy": {
+    "message": "Creato da"
+  },
+  "slogan": {
+    "message": "Si vive anche senza i nostri strumenti. È solo meno divertente."
   }
 }

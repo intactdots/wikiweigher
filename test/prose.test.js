@@ -29,3 +29,10 @@ test('structure counts sections, images and tables', () => {
   assert.equal(s.images, 1);
   assert.equal(s.tables, 1);
 });
+
+test('an article laid out inside a table is still counted, a normal table is not', () => {
+  const page = html => new DOMParser().parseFromString(`<html><body><div class="mw-parser-output">${html}</div></body></html>`, 'text/html');
+  assert.equal(extractProse(page('<table><tr><td><p>One two three.</p></td></tr></table>')), 'One two three.');
+  assert.equal(extractProse(page('<p>Main text.</p><table><tr><td><p>Cell text.</p></td></tr></table>')), 'Main text.');
+  assert.equal(extractProse(page('<table class="infobox"><tr><td><p>Box text.</p></td></tr></table>')), '');
+});

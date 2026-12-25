@@ -33,25 +33,16 @@
     "message": "Більше джерел"
   },
   "completeness": {
-    "message": "Ретельність"
-  },
-  "depthEssential": {
-    "message": "Базово"
-  },
-  "depthStandard": {
-    "message": "Стандартно"
-  },
-  "depthThorough": {
-    "message": "Ретельно"
+    "message": "Мови для підрахунку"
   },
   "fineWeight": {
-    "message": "Точна вага"
+    "message": "Точне співвідношення"
   },
   "axisSources": {
     "message": "Джерела"
   },
   "axisDepth": {
-    "message": "Обсяг"
+    "message": "Довжина"
   },
   "theme": {
     "message": "Тема"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Показувати на статтях Вікіпедії"
   },
-  "allSettings": {
-    "message": "Усі налаштування"
+  "menuSettings": {
+    "message": "Налаштування"
+  },
+  "menuTutorial": {
+    "message": "Навчання"
+  },
+  "mailByHand": {
+    "message": "Немає поштового застосунку? Надішліть файл на адресу:"
   },
   "reportBug": {
     "message": "Повідомити про помилку"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Оцінити"
   },
-  "sourceAndIssues": {
-    "message": "Код та обговорення"
-  },
   "whatsNew": {
     "message": "Що нового"
   },
   "whatGetsSent": {
-    "message": "Що буде надіслано"
+    "message": "Переглянути вміст файлу"
+  },
+  "cmdOpenPopup": {
+    "message": "Відкрити панель Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Увімкнути або вимкнути Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Довжина проти джерел"
+  },
+  "ssRanking": {
+    "message": "Як Wikiweigher визначає найкращу мову."
+  },
+  "ssDisplay": {
+    "message": "Тема, колір акценту та мова картки."
+  },
+  "ssReading": {
+    "message": "Мови, які ви читаєте, і де показувати картку."
+  },
+  "ssSupport": {
+    "message": "Що сталося під час останнього запуску і як повідомити про проблему."
+  },
+  "ssAbout": {
+    "message": "Версія, посилання та що нового."
+  },
+  "noteCompleteness": {
+    "message": "Для скількох мовних версій робити точний підрахунок. Що більше, то довше."
+  },
+  "noteCardLanguage": {
+    "message": "Мова написів на самій картці."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Якщо найкраща версія іншою мовою, картка запропонує переклад."
+  },
+  "noteDrag": {
+    "message": "Перетягніть картку за заголовок - вона запам’ятає, де ви її залишили."
+  },
+  "noteReportPrivacy": {
+    "message": "Без адрес сторінок та історії читання. У файлі для GitHub немає й назви статті."
+  },
+  "noteSettingsData": {
+    "message": "Під час імпорту кожне значення перевіряється перед застосуванням."
+  },
+  "confirmReset": {
+    "message": "Скинути всі налаштування Wikiweigher?"
+  },
+  "msgExported": {
+    "message": "Експортовано"
+  },
+  "msgImported": {
+    "message": "Імпортовано"
+  },
+  "msgReset": {
+    "message": "Налаштування скинуто"
+  },
+  "msgBadFile": {
+    "message": "Це не файл налаштувань"
+  },
+  "msgNoClipboard": {
+    "message": "Немає доступу до буфера обміну"
+  },
+  "noteReportPick": {
+    "message": "Ми збережемо файл звіту. Ви його додасте."
+  },
+  "wayGithub": {
+    "message": "Створити issue на GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Публічно: звіт і файл бачать усі. Потрібен обліковий запис GitHub."
+  },
+  "wayEmail": {
+    "message": "Написати на пошту"
+  },
+  "wayEmailNote": {
+    "message": "Приватно. Обліковий запис не потрібен."
+  },
+  "cardLangAuto": {
+    "message": "Авто - мова вашого браузера"
+  },
+  "aboutBlurb": {
+    "message": "Знаходить мову, якою ваша стаття Вікіпедії розкрита найкраще."
+  },
+  "weightMix": {
+    "message": "$1% довжина / $2% джерела"
+  },
+  "addLanguage": {
+    "message": "Додати мову"
+  },
+  "removeLanguage": {
+    "message": "Прибрати мову: $1"
+  },
+  "preview": {
+    "message": "Перегляд"
+  },
+  "reportSaved": {
+    "message": "Звіт збережено"
+  },
+  "attachMail": {
+    "message": "Перетягніть його з папки «Завантаження» в лист і надішліть."
+  },
+  "attachIssue": {
+    "message": "Перетягніть його з папки «Завантаження» у форму й надішліть."
+  },
+  "sourceCode": {
+    "message": "Вихідний код"
+  },
+  "madeBy": {
+    "message": "Розробник:"
+  },
+  "slogan": {
+    "message": "Жити можна й без наших інструментів. Просто не так весело."
   }
 }

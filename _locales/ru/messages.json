@@ -33,25 +33,16 @@
     "message": "Больше источников"
   },
   "completeness": {
-    "message": "Тщательность"
-  },
-  "depthEssential": {
-    "message": "Базово"
-  },
-  "depthStandard": {
-    "message": "Стандартно"
-  },
-  "depthThorough": {
-    "message": "Тщательно"
+    "message": "Языки для подсчёта"
   },
   "fineWeight": {
-    "message": "Точный вес"
+    "message": "Точное соотношение"
   },
   "axisSources": {
     "message": "Источники"
   },
   "axisDepth": {
-    "message": "Объём"
+    "message": "Длина"
   },
   "theme": {
     "message": "Тема"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Показывать на статьях Википедии"
   },
-  "allSettings": {
-    "message": "Все настройки"
+  "menuSettings": {
+    "message": "Настройки"
+  },
+  "menuTutorial": {
+    "message": "Обучение"
+  },
+  "mailByHand": {
+    "message": "Нет почтового приложения? Отправьте файл на адрес:"
   },
   "reportBug": {
     "message": "Сообщить об ошибке"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Оценить"
   },
-  "sourceAndIssues": {
-    "message": "Код и обсуждения"
-  },
   "whatsNew": {
     "message": "Что нового"
   },
   "whatGetsSent": {
-    "message": "Что будет отправлено"
+    "message": "Посмотреть, что в файле"
+  },
+  "cmdOpenPopup": {
+    "message": "Открыть панель Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Включить или выключить Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Длина против источников"
+  },
+  "ssRanking": {
+    "message": "Как Wikiweigher выбирает лучший язык."
+  },
+  "ssDisplay": {
+    "message": "Тема, цвет акцента и язык карточки."
+  },
+  "ssReading": {
+    "message": "Языки, которые вы читаете, и где показывать карточку."
+  },
+  "ssSupport": {
+    "message": "Что произошло при последнем запуске и как сообщить о проблеме."
+  },
+  "ssAbout": {
+    "message": "Версия, ссылки и что нового."
+  },
+  "noteCompleteness": {
+    "message": "Для скольких языковых версий делать точный подсчёт. Чем больше, тем дольше."
+  },
+  "noteCardLanguage": {
+    "message": "Язык надписей на самой карточке."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Если лучшая версия на другом языке, карточка предложит перевод."
+  },
+  "noteDrag": {
+    "message": "Перетащите карточку за заголовок - она запомнит, где вы её оставили."
+  },
+  "noteReportPrivacy": {
+    "message": "Без адресов страниц и истории чтения. В файле для GitHub нет и названия статьи."
+  },
+  "noteSettingsData": {
+    "message": "При импорте каждое значение проверяется перед применением."
+  },
+  "confirmReset": {
+    "message": "Сбросить все настройки Wikiweigher?"
+  },
+  "msgExported": {
+    "message": "Экспортировано"
+  },
+  "msgImported": {
+    "message": "Импортировано"
+  },
+  "msgReset": {
+    "message": "Настройки сброшены"
+  },
+  "msgBadFile": {
+    "message": "Это не файл настроек"
+  },
+  "msgNoClipboard": {
+    "message": "Нет доступа к буферу обмена"
+  },
+  "noteReportPick": {
+    "message": "Мы сохраним файл отчёта. Вы его прикрепите."
+  },
+  "wayGithub": {
+    "message": "Создать issue на GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Публично: отчёт и файл видны всем. Нужен аккаунт GitHub."
+  },
+  "wayEmail": {
+    "message": "Написать на почту"
+  },
+  "wayEmailNote": {
+    "message": "Приватно. Аккаунт не нужен."
+  },
+  "cardLangAuto": {
+    "message": "Авто - язык вашего браузера"
+  },
+  "aboutBlurb": {
+    "message": "Находит язык, на котором ваша статья Википедии раскрыта лучше всего."
+  },
+  "weightMix": {
+    "message": "$1% длина / $2% источники"
+  },
+  "addLanguage": {
+    "message": "Добавить язык"
+  },
+  "removeLanguage": {
+    "message": "Убрать язык: $1"
+  },
+  "preview": {
+    "message": "Предпросмотр"
+  },
+  "reportSaved": {
+    "message": "Отчёт сохранён"
+  },
+  "attachMail": {
+    "message": "Перетащите его из папки «Загрузки» в письмо и отправьте."
+  },
+  "attachIssue": {
+    "message": "Перетащите его из папки «Загрузки» в форму и отправьте."
+  },
+  "sourceCode": {
+    "message": "Исходный код"
+  },
+  "madeBy": {
+    "message": "Разработчик:"
+  },
+  "slogan": {
+    "message": "Жить можно и без наших инструментов. Просто не так весело."
   }
 }

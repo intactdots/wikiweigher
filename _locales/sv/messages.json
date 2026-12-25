@@ -33,25 +33,16 @@
     "message": "Bäst källbelagd"
   },
   "completeness": {
-    "message": "Grundlighet"
-  },
-  "depthEssential": {
-    "message": "Nödvändigt"
-  },
-  "depthStandard": {
-    "message": "Standard"
-  },
-  "depthThorough": {
-    "message": "Grundlig"
+    "message": "Språk att mäta"
   },
   "fineWeight": {
-    "message": "Fin viktning"
+    "message": "Exakt fördelning"
   },
   "axisSources": {
     "message": "Källor"
   },
   "axisDepth": {
-    "message": "Djup"
+    "message": "Längd"
   },
   "theme": {
     "message": "Tema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Visa på Wikipedia-artiklar"
   },
-  "allSettings": {
-    "message": "Alla inställningar"
+  "menuSettings": {
+    "message": "Inställningar"
+  },
+  "menuTutorial": {
+    "message": "Guide"
+  },
+  "mailByHand": {
+    "message": "Ingen e-postapp? Skicka filen till:"
   },
   "reportBug": {
     "message": "Rapportera ett fel"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Betygsätt"
   },
-  "sourceAndIssues": {
-    "message": "Källkod och ärenden"
-  },
   "whatsNew": {
     "message": "Nyheter"
   },
   "whatGetsSent": {
-    "message": "Vad som skickas"
+    "message": "Se vad som finns i filen"
+  },
+  "cmdOpenPopup": {
+    "message": "Öppna Wikiweigher-panelen"
+  },
+  "cmdToggle": {
+    "message": "Slå på eller av Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Längd mot källor"
+  },
+  "ssRanking": {
+    "message": "Så avgör Wikiweigher vilket språk som är bäst."
+  },
+  "ssDisplay": {
+    "message": "Tema, accentfärg och kortets språk."
+  },
+  "ssReading": {
+    "message": "Språk du läser och var kortet visas."
+  },
+  "ssSupport": {
+    "message": "Vad som hände vid senaste körningen och hur du rapporterar ett problem."
+  },
+  "ssAbout": {
+    "message": "Version, länkar och nyheter."
+  },
+  "noteCompleteness": {
+    "message": "Hur många språkversioner som räknas exakt. Fler tar längre tid."
+  },
+  "noteCardLanguage": {
+    "message": "Språket för texterna på själva kortet."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Om den bästa versionen är på ett annat språk erbjuder kortet en översättning."
+  },
+  "noteDrag": {
+    "message": "Dra kortet i rubriken för att flytta det - det kommer ihåg var du lämnade det."
+  },
+  "noteReportPrivacy": {
+    "message": "Inga sidadresser och ingen läshistorik. Filen för GitHub utelämnar även artikelns namn."
+  },
+  "noteSettingsData": {
+    "message": "Vid import kontrolleras varje värde innan det används."
+  },
+  "confirmReset": {
+    "message": "Återställa alla inställningar i Wikiweigher till standard?"
+  },
+  "msgExported": {
+    "message": "Exporterat"
+  },
+  "msgImported": {
+    "message": "Importerat"
+  },
+  "msgReset": {
+    "message": "Återställt till standard"
+  },
+  "msgBadFile": {
+    "message": "Inte en giltig inställningsfil"
+  },
+  "msgNoClipboard": {
+    "message": "Kunde inte komma åt urklipp"
+  },
+  "noteReportPick": {
+    "message": "Vi sparar en rapportfil. Du bifogar den."
+  },
+  "wayGithub": {
+    "message": "Öppna ett GitHub-ärende"
+  },
+  "wayGithubNote": {
+    "message": "Offentligt: alla kan se rapporten och filen. Kräver ett GitHub-konto."
+  },
+  "wayEmail": {
+    "message": "Mejla oss"
+  },
+  "wayEmailNote": {
+    "message": "Privat. Inget konto behövs."
+  },
+  "cardLangAuto": {
+    "message": "Auto - webbläsarens språk"
+  },
+  "aboutBlurb": {
+    "message": "Hittar språket som täcker din Wikipedia-artikel bäst."
+  },
+  "weightMix": {
+    "message": "$1% längd / $2% källor"
+  },
+  "addLanguage": {
+    "message": "Lägg till språk"
+  },
+  "removeLanguage": {
+    "message": "Ta bort $1"
+  },
+  "preview": {
+    "message": "Förhandsvisning"
+  },
+  "reportSaved": {
+    "message": "Rapporten är sparad"
+  },
+  "attachMail": {
+    "message": "Dra den från Hämtade filer till mejlet och skicka."
+  },
+  "attachIssue": {
+    "message": "Dra den från Hämtade filer till formuläret och skicka in."
+  },
+  "sourceCode": {
+    "message": "Källkod"
+  },
+  "madeBy": {
+    "message": "Skapad av"
+  },
+  "slogan": {
+    "message": "Livet funkar utan våra verktyg. Det är bara inte lika kul."
   }
 }

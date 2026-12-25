@@ -1,0 +1,44 @@
+Screenshot source and copyright notes
+======================================
+
+These pictures show Wikiweigher's own card, settings and tutorial, which are
+original work created for this extension, over Wikipedia article pages.
+
+  1-best-version.png  en.wikipedia.org/wiki/Onigiri
+  2-dark.png          en.wikipedia.org/wiki/Mount_Everest
+  4-tutorial.png      en.wikipedia.org/wiki/Onigiri
+  5-japanese.png      ja.wikipedia.org/wiki/京都市
+
+Wikipedia article text is written by Wikipedia's volunteer contributors and is
+licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The Wikipedia logo and the empty side panel have been removed from the pictures;
+nothing else on the pages was changed.
+
+Pictures inside the articles, all from commons.wikimedia.org/wiki/File:<name>
+
+1-best-version.png, 4-tutorial.png
+  小料理バルさくら_特製おにぎり.jpg, 脇山航, CC BY-SA 4.0
+2-dark.png
+  Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg, Rdevany, CC BY-SA 3.0
+5-japanese.png
+  Kiyomizu-dera,_Kyoto,_November_2016_-02.jpg, Martin Falbisoner, CC BY-SA 4.0
+  Kyoto_Kyoto_Station_3.jpg, Zairon, CC BY-SA 4.0
+  Kinkakuji_(Golden_Pavilion),_Kyoto,_Japan_-_34036736784.jpg, Ray in Manila, CC BY 2.0
+  Kyoto_Imperial_Palace,_South_view_20130811.jpg, DXR / Daniel Vorndran, CC BY-SA 3.0
+  Ginkaku_(18645944468).jpg, Reginald Pentinio, CC BY 2.0
+  Kyoto_To-ji_Mauer_&_Pagode_1.jpg, Zairon, CC BY-SA 4.0
+  Orange_hallway_leading_to_Kyoto_Prefecture_(Unsplash).jpg, Peter Gabas, CC0
+  Kyoto_(101161341).jpeg, Davreina, CC BY 3.0
+  Kyoto_Nijo-jo_Kara-mon-Tor_02.jpg, Zairon, CC BY-SA 4.0
+  Gion_Matsuri_2017-5.jpg, 江戸村のとくぞう, CC BY-SA 4.0
+
+Licenses: https://creativecommons.org/licenses/ followed by by/2.0, by/3.0,
+by-sa/3.0 or by-sa/4.0
+
+The screenshots that contain CC BY-SA material may be reused under CC BY-SA 4.0.
+Wikipedia is a trademark of the Wikimedia Foundation. Wikiweigher is an
+independent, unofficial browser extension and is not affiliated with, endorsed
+by, or sponsored by the Wikimedia Foundation.
+
+The icon and card interface shown are original assets created for this
+project; no third-party icon, font, or image assets are used.

@@ -33,25 +33,16 @@
     "message": "출처가 가장 많은"
   },
   "completeness": {
-    "message": "분석 범위"
-  },
-  "depthEssential": {
-    "message": "기본"
-  },
-  "depthStandard": {
-    "message": "표준"
-  },
-  "depthThorough": {
-    "message": "상세"
+    "message": "측정할 언어 수"
   },
   "fineWeight": {
-    "message": "세부 가중치"
+    "message": "정확한 비율"
   },
   "axisSources": {
     "message": "출처"
   },
   "axisDepth": {
-    "message": "분량"
+    "message": "길이"
   },
   "theme": {
     "message": "테마"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "위키백과 문서에 표시"
   },
-  "allSettings": {
-    "message": "모든 설정"
+  "menuSettings": {
+    "message": "설정"
+  },
+  "menuTutorial": {
+    "message": "튜토리얼"
+  },
+  "mailByHand": {
+    "message": "메일 앱이 없나요? 파일을 여기로 보내세요:"
   },
   "reportBug": {
     "message": "버그 신고"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "평가하기"
   },
-  "sourceAndIssues": {
-    "message": "소스와 이슈"
-  },
   "whatsNew": {
     "message": "새로운 기능"
   },
   "whatGetsSent": {
-    "message": "전송되는 내용"
+    "message": "파일 내용 보기"
+  },
+  "cmdOpenPopup": {
+    "message": "Wikiweigher 패널 열기"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher 켜기/끄기"
+  },
+  "weightAria": {
+    "message": "길이 대 출처"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher가 가장 좋은 언어를 정하는 방식입니다."
+  },
+  "ssDisplay": {
+    "message": "테마, 강조 색상, 카드 언어."
+  },
+  "ssReading": {
+    "message": "읽는 언어와 카드가 표시되는 위치."
+  },
+  "ssSupport": {
+    "message": "마지막 실행에서 일어난 일과 문제를 신고하는 방법."
+  },
+  "ssAbout": {
+    "message": "버전, 링크, 새로운 기능."
+  },
+  "noteCompleteness": {
+    "message": "정확히 세는 언어판의 수입니다. 많을수록 오래 걸립니다."
+  },
+  "noteCardLanguage": {
+    "message": "카드 자체에 표시되는 글의 언어입니다."
+  },
+  "noteLanguagesYouRead": {
+    "message": "가장 좋은 버전이 다른 언어라면 카드에서 번역을 제안합니다."
+  },
+  "noteDrag": {
+    "message": "카드 머리글을 끌어 옮기세요 - 놓은 위치를 기억합니다."
+  },
+  "noteReportPrivacy": {
+    "message": "페이지 주소와 읽기 기록은 없습니다. GitHub용 파일에는 문서 이름도 빠집니다."
+  },
+  "noteSettingsData": {
+    "message": "가져올 때 모든 값을 확인한 뒤 적용합니다."
+  },
+  "confirmReset": {
+    "message": "Wikiweigher의 모든 설정을 기본값으로 재설정할까요?"
+  },
+  "msgExported": {
+    "message": "내보냈습니다"
+  },
+  "msgImported": {
+    "message": "가져왔습니다"
+  },
+  "msgReset": {
+    "message": "기본값으로 재설정했습니다"
+  },
+  "msgBadFile": {
+    "message": "올바른 설정 파일이 아닙니다"
+  },
+  "msgNoClipboard": {
+    "message": "클립보드에 접근할 수 없습니다"
+  },
+  "noteReportPick": {
+    "message": "보고서 파일을 저장해 드립니다. 직접 첨부해 주세요."
+  },
+  "wayGithub": {
+    "message": "GitHub 이슈 만들기"
+  },
+  "wayGithubNote": {
+    "message": "공개: 누구나 보고서와 파일을 볼 수 있습니다. GitHub 계정이 필요합니다."
+  },
+  "wayEmail": {
+    "message": "이메일 보내기"
+  },
+  "wayEmailNote": {
+    "message": "비공개. 계정이 필요 없습니다."
+  },
+  "cardLangAuto": {
+    "message": "자동 - 브라우저 언어"
+  },
+  "aboutBlurb": {
+    "message": "위키백과 문서를 가장 잘 다룬 언어를 찾아 줍니다."
+  },
+  "weightMix": {
+    "message": "길이 $1% / 출처 $2%"
+  },
+  "addLanguage": {
+    "message": "언어 추가"
+  },
+  "removeLanguage": {
+    "message": "$1 삭제"
+  },
+  "preview": {
+    "message": "미리보기"
+  },
+  "reportSaved": {
+    "message": "보고서 저장됨"
+  },
+  "attachMail": {
+    "message": "다운로드 폴더에서 이메일로 끌어다 놓고 보내세요."
+  },
+  "attachIssue": {
+    "message": "다운로드 폴더에서 양식으로 끌어다 놓고 제출하세요."
+  },
+  "sourceCode": {
+    "message": "소스 코드"
+  },
+  "madeBy": {
+    "message": "제작"
+  },
+  "slogan": {
+    "message": "저희 도구가 없어도 살 수 있어요. 재미가 덜할 뿐이죠."
   }
 }

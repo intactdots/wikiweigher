@@ -19,9 +19,9 @@ function promiseApi(data, hooks) {
       },
       onChanged: { addListener() {} }
     },
-    action: { async setBadgeText() {}, async setBadgeBackgroundColor() {} },
+    action: { async setBadgeText({ text }) { hooks.badge = text; }, async setBadgeBackgroundColor() {} },
     runtime: {
-      onInstalled: { addListener() {} },
+      onInstalled: { addListener(fn) { hooks.installed = fn; } },
       onMessage: { addListener() {} },
       getManifest: () => ({ version: '1.0.0' }),
       getURL: p => 'moz-extension://x/' + p
@@ -97,4 +97,12 @@ test('without the accessor the same code silently forgets the stored setting', a
 
   await hooks.command('toggle-enabled');
   assert.equal(data.settings.enabled, false, 'it reads back nothing, so it never toggles on again');
+});
+
+test('an update leaves the toolbar icon clean and stores nothing', async () => {
+  const { data, hooks } = boot(bundle, { withBrowser: true });
+  hooks.installed({ reason: 'update', previousVersion: '1.0.0' });
+  await new Promise(r => setTimeout(r, 50));
+  assert.equal(hooks.badge ?? '', '');
+  assert.equal(data.wikiweigherUpdated, undefined);
 });

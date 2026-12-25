@@ -7,7 +7,7 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300', '--disable-features=MemorySaver,HighEfficiencyModeAvailable', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
 });
@@ -44,7 +44,7 @@ const popState = await withPopup(p => p.evaluate(() => ({
   presets: [...document.querySelectorAll('#presets button')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(' '),
   completeness: [...document.querySelectorAll('#completeness button')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(' ')
 })));
-ok('popup renders with state', popState.enabled === true && popState.presets.includes('Balanced*') && popState.completeness.includes('Standard*'), `${popState.presets} | ${popState.completeness}`);
+ok('popup renders with state', popState.enabled === true && popState.presets.includes('Balanced*') && popState.completeness.includes('12*'), `${popState.presets} | ${popState.completeness}`);
 
 await withPopup(async p => { await p.click('.toggle'); await new Promise(r => setTimeout(r, 1200)); });
 const offRemoved = await art.evaluate(() => !document.getElementById('wikiweigher-host'));
@@ -68,7 +68,7 @@ ok('popup ON restores card live (no reload)', backOn.host && backOn.rows > 0, `r
 await withPopup(async p => { await p.evaluate(() => { document.querySelector('#completeness button[data-a="6"]').click(); }); await new Promise(r => setTimeout(r, 800)); });
 await art.waitForFunction(() => {
   const sr = document.getElementById('wikiweigher-host')?.shadowRoot;
-  return sr && sr.querySelectorAll('.cx-row').length === 6 && ![...sr.querySelectorAll('.cx-row-stat')].some(s => s.textContent.includes('~'));
+  return sr && sr.querySelectorAll('.cx-row').length === 6 && ![...sr.querySelectorAll('.cx-num')].some(s => s.textContent.includes('…'));
 }, { timeout: 90000, polling: 1000 }).then(() => ok('popup analyze=6 live-applies: exactly 6 rows', true)).catch(async () => {
   const n = await art.evaluate(() => document.getElementById('wikiweigher-host')?.shadowRoot?.querySelectorAll('.cx-row').length);
   ok('popup analyze=6 live-applies: exactly 6 rows', false, `rows=${n}`);
@@ -146,7 +146,7 @@ const diag = await opt.evaluate(() => ({
   rows: document.querySelectorAll('#health .hrow').length,
   text: document.getElementById('health').innerText.replace(/\n+/g, ' | ').slice(0, 400),
   badges: document.querySelectorAll('#health .bdg').length,
-  copyBtn: !!document.getElementById('diagCopy'),
+  copyBtn: !!document.getElementById('reportDownload'),
   ready: /ready/i.test(document.getElementById('health').innerText)
 }));
 const healthText = await opt.evaluate(() => document.getElementById('health').textContent);

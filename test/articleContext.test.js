@@ -31,3 +31,8 @@ test('reads the language from the subdomain', () => {
   const d = doc('ns-0', 'https://de.wikipedia.org/wiki/Mount_Everest', '/wiki/Wikipedia:Hauptseite');
   assert.equal(getContext(loc('de.wikipedia.org', '/wiki/Mount_Everest'), d).lang, 'de');
 });
+
+test('chinese regional pages count as articles', () => {
+  const d = doc('ns-0', 'https://zh.wikipedia.org/zh-tw/%E9%9B%BB%E8%85%A6', '/wiki/Wikipedia:%E9%A6%96%E9%A1%B5');
+  assert.deepEqual(getContext(loc('zh.wikipedia.org', '/zh-tw/%E9%9B%BB%E8%85%A6'), d), { lang: 'zh', title: '電腦' });
+});

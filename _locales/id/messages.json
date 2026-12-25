@@ -33,25 +33,16 @@
     "message": "Sumber terbaik"
   },
   "completeness": {
-    "message": "Kelengkapan"
-  },
-  "depthEssential": {
-    "message": "Penting"
-  },
-  "depthStandard": {
-    "message": "Standar"
-  },
-  "depthThorough": {
-    "message": "Menyeluruh"
+    "message": "Bahasa yang diukur"
   },
   "fineWeight": {
-    "message": "Bobot halus"
+    "message": "Komposisi persis"
   },
   "axisSources": {
     "message": "Sumber"
   },
   "axisDepth": {
-    "message": "Kedalaman"
+    "message": "Panjang"
   },
   "theme": {
     "message": "Tema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Tampilkan di artikel Wikipedia"
   },
-  "allSettings": {
-    "message": "Semua pengaturan"
+  "menuSettings": {
+    "message": "Pengaturan"
+  },
+  "menuTutorial": {
+    "message": "Tutorial"
+  },
+  "mailByHand": {
+    "message": "Tidak ada aplikasi email? Kirim berkasnya ke:"
   },
   "reportBug": {
     "message": "Laporkan bug"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Beri nilai"
   },
-  "sourceAndIssues": {
-    "message": "Kode dan isu"
-  },
   "whatsNew": {
     "message": "Yang baru"
   },
   "whatGetsSent": {
-    "message": "Apa yang dikirim"
+    "message": "Lihat isi berkas"
+  },
+  "cmdOpenPopup": {
+    "message": "Buka panel Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Aktifkan atau nonaktifkan Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Panjang versus sumber"
+  },
+  "ssRanking": {
+    "message": "Cara Wikiweigher menentukan bahasa terbaik."
+  },
+  "ssDisplay": {
+    "message": "Tema, warna aksen, dan bahasa kartu."
+  },
+  "ssReading": {
+    "message": "Bahasa yang kamu baca, dan di mana kartu muncul."
+  },
+  "ssSupport": {
+    "message": "Apa yang terjadi pada analisis terakhir, dan cara melaporkan masalah."
+  },
+  "ssAbout": {
+    "message": "Versi, tautan, dan yang baru."
+  },
+  "noteCompleteness": {
+    "message": "Berapa versi bahasa yang dihitung secara persis. Makin banyak makin lama."
+  },
+  "noteCardLanguage": {
+    "message": "Bahasa label pada kartu itu sendiri."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Jika versi terbaik ada dalam bahasa lain, kartu menawarkan terjemahan."
+  },
+  "noteDrag": {
+    "message": "Seret kartu lewat bagian atasnya untuk memindahkan - posisinya akan diingat."
+  },
+  "noteReportPrivacy": {
+    "message": "Tanpa alamat halaman dan riwayat baca. Berkas untuk GitHub juga tidak memuat nama artikel."
+  },
+  "noteSettingsData": {
+    "message": "Impor memeriksa setiap nilai sebelum menerapkannya."
+  },
+  "confirmReset": {
+    "message": "Kembalikan semua pengaturan Wikiweigher ke bawaan?"
+  },
+  "msgExported": {
+    "message": "Diekspor"
+  },
+  "msgImported": {
+    "message": "Diimpor"
+  },
+  "msgReset": {
+    "message": "Dikembalikan ke bawaan"
+  },
+  "msgBadFile": {
+    "message": "Bukan file pengaturan yang valid"
+  },
+  "msgNoClipboard": {
+    "message": "Tidak bisa mengakses papan klip"
+  },
+  "noteReportPick": {
+    "message": "Kami menyimpan berkas laporan. Anda melampirkannya."
+  },
+  "wayGithub": {
+    "message": "Buka isu di GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Publik: semua orang dapat melihat laporan dan berkasnya. Perlu akun GitHub."
+  },
+  "wayEmail": {
+    "message": "Kirimi kami email"
+  },
+  "wayEmailNote": {
+    "message": "Pribadi. Tidak perlu akun."
+  },
+  "cardLangAuto": {
+    "message": "Otomatis - bahasa browser kamu"
+  },
+  "aboutBlurb": {
+    "message": "Menemukan bahasa yang paling lengkap membahas artikel Wikipedia Anda."
+  },
+  "weightMix": {
+    "message": "$1% panjang / $2% sumber"
+  },
+  "addLanguage": {
+    "message": "Tambah bahasa"
+  },
+  "removeLanguage": {
+    "message": "Hapus $1"
+  },
+  "preview": {
+    "message": "Pratinjau"
+  },
+  "reportSaved": {
+    "message": "Laporan disimpan"
+  },
+  "attachMail": {
+    "message": "Seret dari folder Unduhan ke email, lalu kirim."
+  },
+  "attachIssue": {
+    "message": "Seret dari folder Unduhan ke formulir, lalu kirim."
+  },
+  "sourceCode": {
+    "message": "Kode sumber"
+  },
+  "madeBy": {
+    "message": "Dibuat oleh"
+  },
+  "slogan": {
+    "message": "Hidup tetap berjalan tanpa alat kami. Hanya saja kurang seru."
   }
 }

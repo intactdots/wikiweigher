@@ -11,7 +11,7 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300']
 });
@@ -40,8 +40,8 @@ function shadow(page, fn, ...args) {
 
 async function shot(page, name) {
   try {
-    const el = await page.$('#wikiweigher-host');
-    if (el) await el.screenshot({ path: `${SHOTS}/${name}.png` });
+    await page.bringToFront();
+    await page.screenshot({ path: `${SHOTS}/${name}.png`, captureBeyondViewport: false });
   } catch {}
 }
 
@@ -87,8 +87,7 @@ await shot(p, 'error-card');
 
 const beforeReport = (await browser.targets()).length;
 await shadow(p, sr => sr.querySelector('[data-act="report"]').click());
-await new Promise(r => setTimeout(r, 2500));
-const supportTab = (await browser.targets()).find(t => t.url().includes('options.html'));
+const supportTab = await browser.waitForTarget(t => t.url().includes('options.html'), { timeout: 60000 }).catch(() => null);
 ok('report opens the Support pane without the page being web accessible',
   !!supportTab && supportTab.url().includes('#diag'),
   supportTab ? supportTab.url().split('/').slice(-1)[0] : `no new tab, targets ${beforeReport}`);

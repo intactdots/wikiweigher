@@ -1,9 +1,10 @@
 import { fetchJson as defaultFetch } from './api.js';
+import { hostOf } from './articleContext.js';
 
 const BADGE = { Q17437796: 'featured', Q17437798: 'good' };
 
 export function wikidataIdUrl(lang, title) {
-  return `https://${lang}.wikipedia.org/w/api.php?action=query&prop=pageprops&ppprop=wikibase_item&redirects=1&format=json&maxlag=5&origin=*&titles=${encodeURIComponent(title)}`;
+  return `https://${hostOf(lang)}/w/api.php?action=query&prop=pageprops&ppprop=wikibase_item&redirects=1&format=json&maxlag=5&origin=*&titles=${encodeURIComponent(title)}`;
 }
 
 export function entitiesUrl(qid) {

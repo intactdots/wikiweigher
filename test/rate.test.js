@@ -1,27 +1,51 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RATE_DEFAULTS, recordRun, shouldPrompt, later, never, rated, reviewsUrl, published, STORE_ID, AMO_SLUG } from '../src/core/rate.js';
+import { RATE_DEFAULTS, FIRST_RUNS, FIRST_DAYS, DAY, recordRun, shouldPrompt, asked, quiet, never, rated, reviewsUrl, published, STORE_ID, AMO_SLUG } from '../src/core/rate.js';
 
 const LISTED = true;
 
-test('no prompt before threshold', () => {
-  let r = { ...RATE_DEFAULTS };
-  for (let i = 0; i < 4; i++) r = recordRun(r);
-  assert.equal(r.runs, 4);
-  assert.equal(shouldPrompt(r, LISTED), false);
+const NOW = Date.UTC(2027, 0, 31);
+const ready = { ...RATE_DEFAULTS, runs: FIRST_RUNS, first: NOW - FIRST_DAYS * DAY };
+
+test('asks only after enough articles and enough days', () => {
+  assert.equal(shouldPrompt(ready, LISTED, NOW), true);
+  assert.equal(shouldPrompt({ ...ready, runs: FIRST_RUNS - 1 }, LISTED, NOW), false);
+  assert.equal(shouldPrompt({ ...ready, first: ready.first + 1 }, LISTED, NOW), false);
 });
 
-test('prompts at threshold once the extension is listed', () => {
-  let r = { ...RATE_DEFAULTS };
-  for (let i = 0; i < 5; i++) r = recordRun(r);
-  assert.equal(shouldPrompt(r, LISTED), true);
+test('someone who ignores it is asked at most three times, a month apart', () => {
+  let r = ready;
+  const days = [];
+  for (let d = 0; d < 1000; d++) {
+    const now = NOW + d * DAY;
+    r = recordRun(r, now);
+    if (shouldPrompt(r, LISTED, now)) { days.push(d); r = asked(r, now); }
+  }
+  assert.deepEqual(days, [0, 30, 60]);
+});
+
+test('stays quiet for a week after something went wrong', () => {
+  const r = quiet(ready, NOW);
+  assert.equal(shouldPrompt(r, LISTED, NOW + 6 * DAY), false);
+  assert.equal(shouldPrompt(r, LISTED, NOW + 7 * DAY), true);
+  assert.equal(quiet(asked(ready, NOW), NOW).after, NOW + 30 * DAY, 'an error never shortens the wait');
+});
+
+test('people coming from 1.0.0 start with a fresh quiet period and keep their answer', () => {
+  const r = recordRun({ ...RATE_DEFAULTS, runs: 400, next: 5, done: false }, NOW);
+  assert.equal(shouldPrompt(r, LISTED, NOW), false);
+  assert.equal('next' in r, false);
+  assert.equal(recordRun({ runs: 400, next: 5, done: true }, NOW).done, true);
+});
+
+test('a wrong computer clock cannot cause nagging or endless silence', () => {
+  assert.equal(recordRun({ ...ready, first: NOW + 900 * DAY }, NOW).first, NOW);
+  assert.equal(recordRun({ ...ready, after: NOW + 900 * DAY }, NOW).after, NOW + 30 * DAY);
 });
 
 test('never asks for a rating before there is a store page to rate on', () => {
-  let r = { ...RATE_DEFAULTS };
-  for (let i = 0; i < 50; i++) r = recordRun(r);
-  assert.equal(shouldPrompt(r, false), false);
-  assert.equal(shouldPrompt(r), published(), 'the live default must follow whether a store id is set');
+  assert.equal(shouldPrompt(ready, false, NOW), false);
+  assert.equal(shouldPrompt(ready, undefined, NOW), published(), 'the live default must follow whether a store id is set');
 });
 
 test('an unlisted build has no review link to offer', () => {
@@ -33,22 +57,12 @@ test('an unlisted build has no review link to offer', () => {
   }
 });
 
-test('later defers by 15 runs then prompts again', () => {
-  let r = { ...RATE_DEFAULTS, runs: 5 };
-  r = later(r);
-  assert.equal(shouldPrompt(r, LISTED), false);
-  for (let i = 0; i < 14; i++) r = recordRun(r);
-  assert.equal(shouldPrompt(r, LISTED), false);
-  r = recordRun(r);
-  assert.equal(shouldPrompt(r, LISTED), true);
-});
-
 test('never and rated are permanent', () => {
   for (const fn of [never, rated]) {
-    let r = fn({ ...RATE_DEFAULTS, runs: 50 });
-    assert.equal(shouldPrompt(r, LISTED), false);
-    for (let i = 0; i < 100; i++) r = recordRun(r);
-    assert.equal(shouldPrompt(r, LISTED), false);
+    let r = fn(ready);
+    assert.equal(shouldPrompt(r, LISTED, NOW), false);
+    for (let i = 0; i < 100; i++) r = recordRun(r, NOW + i * DAY);
+    assert.equal(shouldPrompt(r, LISTED, NOW + 100 * DAY), false);
   }
 });
 

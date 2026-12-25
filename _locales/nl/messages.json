@@ -33,25 +33,16 @@
     "message": "Best onderbouwd"
   },
   "completeness": {
-    "message": "Volledigheid"
-  },
-  "depthEssential": {
-    "message": "Essentieel"
-  },
-  "depthStandard": {
-    "message": "Standaard"
-  },
-  "depthThorough": {
-    "message": "Grondig"
+    "message": "Te meten talen"
   },
   "fineWeight": {
-    "message": "Fijne weging"
+    "message": "Exacte verhouding"
   },
   "axisSources": {
     "message": "Bronnen"
   },
   "axisDepth": {
-    "message": "Diepte"
+    "message": "Lengte"
   },
   "theme": {
     "message": "Thema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Tonen op Wikipedia-artikelen"
   },
-  "allSettings": {
-    "message": "Alle instellingen"
+  "menuSettings": {
+    "message": "Instellingen"
+  },
+  "menuTutorial": {
+    "message": "Uitleg"
+  },
+  "mailByHand": {
+    "message": "Geen mailapp? Stuur het bestand naar:"
   },
   "reportBug": {
     "message": "Bug melden"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Beoordelen"
   },
-  "sourceAndIssues": {
-    "message": "Broncode en issues"
-  },
   "whatsNew": {
     "message": "Wat is er nieuw"
   },
   "whatGetsSent": {
-    "message": "Wat wordt verzonden"
+    "message": "Bekijk wat er in het bestand staat"
+  },
+  "cmdOpenPopup": {
+    "message": "Het Wikiweigher-paneel openen"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher aan- of uitzetten"
+  },
+  "weightAria": {
+    "message": "Lengte tegenover bronnen"
+  },
+  "ssRanking": {
+    "message": "Hoe Wikiweigher de beste taal bepaalt."
+  },
+  "ssDisplay": {
+    "message": "Thema, accentkleur en de taal van de kaart."
+  },
+  "ssReading": {
+    "message": "Talen die je leest en waar de kaart verschijnt."
+  },
+  "ssSupport": {
+    "message": "Wat er bij de laatste analyse gebeurde en hoe je een probleem meldt."
+  },
+  "ssAbout": {
+    "message": "Versie, links en wat er nieuw is."
+  },
+  "noteCompleteness": {
+    "message": "Hoeveel taalversies exact worden geteld. Meer duurt langer."
+  },
+  "noteCardLanguage": {
+    "message": "De taal van de labels op de kaart zelf."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Is de beste versie in een andere taal, dan biedt de kaart een vertaling aan."
+  },
+  "noteDrag": {
+    "message": "Sleep de kaart aan de kop om haar te verplaatsen - ze onthoudt waar je haar liet."
+  },
+  "noteReportPrivacy": {
+    "message": "Geen paginaadressen en geen leesgeschiedenis. In het bestand voor GitHub ontbreekt ook de artikelnaam."
+  },
+  "noteSettingsData": {
+    "message": "Bij importeren wordt elke waarde gecontroleerd voordat die wordt toegepast."
+  },
+  "confirmReset": {
+    "message": "Alle instellingen van Wikiweigher terugzetten naar de standaardwaarden?"
+  },
+  "msgExported": {
+    "message": "Geëxporteerd"
+  },
+  "msgImported": {
+    "message": "Geïmporteerd"
+  },
+  "msgReset": {
+    "message": "Standaardwaarden hersteld"
+  },
+  "msgBadFile": {
+    "message": "Geen geldig instellingenbestand"
+  },
+  "msgNoClipboard": {
+    "message": "Geen toegang tot het klembord"
+  },
+  "noteReportPick": {
+    "message": "Wij slaan een rapportbestand op. Jij voegt het toe."
+  },
+  "wayGithub": {
+    "message": "GitHub-issue openen"
+  },
+  "wayGithubNote": {
+    "message": "Openbaar: iedereen kan het rapport en het bestand zien. GitHub-account nodig."
+  },
+  "wayEmail": {
+    "message": "E-mail ons"
+  },
+  "wayEmailNote": {
+    "message": "Privé. Geen account nodig."
+  },
+  "cardLangAuto": {
+    "message": "Automatisch - de taal van je browser"
+  },
+  "aboutBlurb": {
+    "message": "Vindt de taal die jouw Wikipedia-artikel het best behandelt."
+  },
+  "weightMix": {
+    "message": "$1% lengte / $2% bronnen"
+  },
+  "addLanguage": {
+    "message": "Taal toevoegen"
+  },
+  "removeLanguage": {
+    "message": "$1 verwijderen"
+  },
+  "preview": {
+    "message": "Voorbeeld"
+  },
+  "reportSaved": {
+    "message": "Rapport opgeslagen"
+  },
+  "attachMail": {
+    "message": "Sleep het vanuit Downloads in de e-mail en verstuur die."
+  },
+  "attachIssue": {
+    "message": "Sleep het vanuit Downloads in het formulier en verstuur dat."
+  },
+  "sourceCode": {
+    "message": "Broncode"
+  },
+  "madeBy": {
+    "message": "Gemaakt door"
+  },
+  "slogan": {
+    "message": "Het leven kan zonder onze tools. Het is alleen minder leuk."
   }
 }

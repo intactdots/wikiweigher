@@ -33,25 +33,16 @@
     "message": "Am besten belegt"
   },
   "completeness": {
-    "message": "Gründlichkeit"
-  },
-  "depthEssential": {
-    "message": "Wesentlich"
-  },
-  "depthStandard": {
-    "message": "Standard"
-  },
-  "depthThorough": {
-    "message": "Gründlich"
+    "message": "Zu messende Sprachen"
   },
   "fineWeight": {
-    "message": "Feine Gewichtung"
+    "message": "Genaues Verhältnis"
   },
   "axisSources": {
     "message": "Belege"
   },
   "axisDepth": {
-    "message": "Umfang"
+    "message": "Länge"
   },
   "theme": {
     "message": "Design"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Auf Wikipedia-Artikeln anzeigen"
   },
-  "allSettings": {
-    "message": "Alle Einstellungen"
+  "menuSettings": {
+    "message": "Einstellungen"
+  },
+  "menuTutorial": {
+    "message": "Tutorial"
+  },
+  "mailByHand": {
+    "message": "Keine Mail-App? Sende die Datei an:"
   },
   "reportBug": {
     "message": "Fehler melden"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Bewerten"
   },
-  "sourceAndIssues": {
-    "message": "Quellcode und Issues"
-  },
   "whatsNew": {
     "message": "Neuerungen"
   },
   "whatGetsSent": {
-    "message": "Was gesendet wird"
+    "message": "Inhalt der Datei ansehen"
+  },
+  "cmdOpenPopup": {
+    "message": "Wikiweigher-Panel öffnen"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher ein- oder ausschalten"
+  },
+  "weightAria": {
+    "message": "Länge gegenüber Belegen"
+  },
+  "ssRanking": {
+    "message": "Wie Wikiweigher die beste Sprache bestimmt."
+  },
+  "ssDisplay": {
+    "message": "Design, Akzentfarbe und Sprache der Karte."
+  },
+  "ssReading": {
+    "message": "Deine Sprachen und wo die Karte erscheint."
+  },
+  "ssSupport": {
+    "message": "Was beim letzten Durchlauf passiert ist und wie du ein Problem meldest."
+  },
+  "ssAbout": {
+    "message": "Version, Links und Neuerungen."
+  },
+  "noteCompleteness": {
+    "message": "Wie viele Sprachversionen exakt ausgezählt werden. Mehr dauert länger."
+  },
+  "noteCardLanguage": {
+    "message": "Die Sprache der Beschriftungen auf der Karte."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Ist die beste Version in einer anderen Sprache, bietet die Karte eine Übersetzung an."
+  },
+  "noteDrag": {
+    "message": "Zieh die Karte an der Kopfzeile, um sie zu verschieben - sie merkt sich ihren Platz."
+  },
+  "noteReportPrivacy": {
+    "message": "Keine Seitenadressen und kein Leseverlauf. In der Datei für GitHub fehlt auch der Artikelname."
+  },
+  "noteSettingsData": {
+    "message": "Beim Import wird jeder Wert geprüft, bevor er übernommen wird."
+  },
+  "confirmReset": {
+    "message": "Alle Wikiweigher-Einstellungen auf Standard zurücksetzen?"
+  },
+  "msgExported": {
+    "message": "Exportiert"
+  },
+  "msgImported": {
+    "message": "Importiert"
+  },
+  "msgReset": {
+    "message": "Auf Standard zurückgesetzt"
+  },
+  "msgBadFile": {
+    "message": "Keine gültige Einstellungsdatei"
+  },
+  "msgNoClipboard": {
+    "message": "Kein Zugriff auf die Zwischenablage"
+  },
+  "noteReportPick": {
+    "message": "Wir speichern eine Berichtsdatei. Du hängst sie an."
+  },
+  "wayGithub": {
+    "message": "GitHub-Issue erstellen"
+  },
+  "wayGithubNote": {
+    "message": "Öffentlich: Alle können den Bericht und die Datei sehen. GitHub-Konto nötig."
+  },
+  "wayEmail": {
+    "message": "Schreib uns eine E-Mail"
+  },
+  "wayEmailNote": {
+    "message": "Privat. Kein Konto nötig."
+  },
+  "cardLangAuto": {
+    "message": "Automatisch - Sprache deines Browsers"
+  },
+  "aboutBlurb": {
+    "message": "Findet die Sprache, die deinen Wikipedia-Artikel am besten abdeckt."
+  },
+  "weightMix": {
+    "message": "$1% Länge / $2% Belege"
+  },
+  "addLanguage": {
+    "message": "Sprache hinzufügen"
+  },
+  "removeLanguage": {
+    "message": "$1 entfernen"
+  },
+  "preview": {
+    "message": "Vorschau"
+  },
+  "reportSaved": {
+    "message": "Bericht gespeichert"
+  },
+  "attachMail": {
+    "message": "Zieh sie aus den Downloads in die E-Mail und sende sie ab."
+  },
+  "attachIssue": {
+    "message": "Zieh sie aus den Downloads in das Formular und sende es ab."
+  },
+  "sourceCode": {
+    "message": "Quellcode"
+  },
+  "madeBy": {
+    "message": "Entwickelt von"
+  },
+  "slogan": {
+    "message": "Das Leben geht auch ohne unsere Tools. Es macht nur weniger Spaß."
   }
 }

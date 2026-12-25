@@ -33,25 +33,16 @@
     "message": "Najlepiej źródłowany"
   },
   "completeness": {
-    "message": "Dokładność"
-  },
-  "depthEssential": {
-    "message": "Podstawowa"
-  },
-  "depthStandard": {
-    "message": "Standardowa"
-  },
-  "depthThorough": {
-    "message": "Dokładna"
+    "message": "Języki do zmierzenia"
   },
   "fineWeight": {
-    "message": "Precyzyjna waga"
+    "message": "Dokładne proporcje"
   },
   "axisSources": {
     "message": "Źródła"
   },
   "axisDepth": {
-    "message": "Objętość"
+    "message": "Długość"
   },
   "theme": {
     "message": "Motyw"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Pokazuj na artykułach Wikipedii"
   },
-  "allSettings": {
-    "message": "Wszystkie ustawienia"
+  "menuSettings": {
+    "message": "Ustawienia"
+  },
+  "menuTutorial": {
+    "message": "Samouczek"
+  },
+  "mailByHand": {
+    "message": "Nie masz aplikacji pocztowej? Wyślij plik na adres:"
   },
   "reportBug": {
     "message": "Zgłoś błąd"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Oceń"
   },
-  "sourceAndIssues": {
-    "message": "Kod i zgłoszenia"
-  },
   "whatsNew": {
     "message": "Co nowego"
   },
   "whatGetsSent": {
-    "message": "Co zostanie wysłane"
+    "message": "Zobacz, co jest w pliku"
+  },
+  "cmdOpenPopup": {
+    "message": "Otwórz panel Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Włącz lub wyłącz Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Długość kontra źródła"
+  },
+  "ssRanking": {
+    "message": "Jak Wikiweigher wybiera najlepszy język."
+  },
+  "ssDisplay": {
+    "message": "Motyw, kolor akcentu i język karty."
+  },
+  "ssReading": {
+    "message": "Języki, które czytasz, i miejsca, gdzie pojawia się karta."
+  },
+  "ssSupport": {
+    "message": "Co się stało przy ostatnim uruchomieniu i jak zgłosić problem."
+  },
+  "ssAbout": {
+    "message": "Wersja, linki i nowości."
+  },
+  "noteCompleteness": {
+    "message": "Dla ilu wersji językowych liczyć dokładne wartości. Więcej trwa dłużej."
+  },
+  "noteCardLanguage": {
+    "message": "Język napisów na samej karcie."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Jeśli najlepsza wersja jest w innym języku, karta proponuje tłumaczenie."
+  },
+  "noteDrag": {
+    "message": "Przeciągnij kartę za nagłówek, aby ją przesunąć - zapamięta, gdzie ją zostawisz."
+  },
+  "noteReportPrivacy": {
+    "message": "Bez adresów stron i historii czytania. Plik dla GitHuba pomija też nazwę artykułu."
+  },
+  "noteSettingsData": {
+    "message": "Import sprawdza każdą wartość przed jej zastosowaniem."
+  },
+  "confirmReset": {
+    "message": "Przywrócić wszystkie ustawienia Wikiweigher do domyślnych?"
+  },
+  "msgExported": {
+    "message": "Wyeksportowano"
+  },
+  "msgImported": {
+    "message": "Zaimportowano"
+  },
+  "msgReset": {
+    "message": "Przywrócono domyślne"
+  },
+  "msgBadFile": {
+    "message": "To nie jest prawidłowy plik ustawień"
+  },
+  "msgNoClipboard": {
+    "message": "Nie udało się uzyskać dostępu do schowka"
+  },
+  "noteReportPick": {
+    "message": "Zapisujemy plik z raportem. Ty go dołączasz."
+  },
+  "wayGithub": {
+    "message": "Zgłoś na GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Publicznie: każdy zobaczy zgłoszenie i plik. Wymaga konta GitHub."
+  },
+  "wayEmail": {
+    "message": "Napisz e-mail"
+  },
+  "wayEmailNote": {
+    "message": "Prywatnie. Konto nie jest potrzebne."
+  },
+  "cardLangAuto": {
+    "message": "Automatycznie - język przeglądarki"
+  },
+  "aboutBlurb": {
+    "message": "Znajduje język, który najlepiej opisuje twój artykuł z Wikipedii."
+  },
+  "weightMix": {
+    "message": "$1% długość / $2% źródła"
+  },
+  "addLanguage": {
+    "message": "Dodaj język"
+  },
+  "removeLanguage": {
+    "message": "Usuń język: $1"
+  },
+  "preview": {
+    "message": "Podgląd"
+  },
+  "reportSaved": {
+    "message": "Raport zapisany"
+  },
+  "attachMail": {
+    "message": "Przeciągnij go z folderu Pobrane do e-maila i wyślij."
+  },
+  "attachIssue": {
+    "message": "Przeciągnij go z folderu Pobrane do formularza i wyślij."
+  },
+  "sourceCode": {
+    "message": "Kod źródłowy"
+  },
+  "madeBy": {
+    "message": "Autor:"
+  },
+  "slogan": {
+    "message": "Bez naszych narzędzi da się żyć. Jest tylko mniej zabawnie."
   }
 }

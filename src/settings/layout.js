@@ -11,11 +11,11 @@ const v = validatorFor(LAYOUT_SCHEMA);
 
 export const LAYOUT_DEFAULTS = v.DEFAULTS;
 
-export function clampToViewport(pos, width, height) {
-  if (!pos) return null;
-  const maxTop = Math.max(0, height - 60);
-  const maxLeft = Math.max(0, width - 60);
-  return { top: Math.min(maxTop, Math.max(0, pos.top)), left: Math.min(maxLeft, Math.max(0, pos.left)) };
+export function placeIn(pos, page, card) {
+  const onRight = pos.w && pos.left + card.width / 2 > pos.w / 2;
+  const left = onRight ? pos.left + page.width - pos.w : pos.left;
+  const fit = (value, room, size) => Math.max(8, Math.min(value, room - size - 8));
+  return { top: fit(pos.top, page.height, card.height), left: fit(left, page.width, card.width) };
 }
 
 export async function getLayout(store) {

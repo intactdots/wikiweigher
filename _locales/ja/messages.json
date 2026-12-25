@@ -33,25 +33,16 @@
     "message": "出典が最も多い"
   },
   "completeness": {
-    "message": "解析の詳しさ"
-  },
-  "depthEssential": {
-    "message": "最小限"
-  },
-  "depthStandard": {
-    "message": "標準"
-  },
-  "depthThorough": {
-    "message": "詳細"
+    "message": "計測する言語数"
   },
   "fineWeight": {
-    "message": "詳細な重み"
+    "message": "正確な配分"
   },
   "axisSources": {
     "message": "出典"
   },
   "axisDepth": {
-    "message": "分量"
+    "message": "長さ"
   },
   "theme": {
     "message": "テーマ"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "ウィキペディアの記事で表示"
   },
-  "allSettings": {
-    "message": "すべての設定"
+  "menuSettings": {
+    "message": "設定"
+  },
+  "menuTutorial": {
+    "message": "使い方"
+  },
+  "mailByHand": {
+    "message": "メールアプリがない場合は、ファイルをこちらへ送信："
   },
   "reportBug": {
     "message": "不具合を報告"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "評価する"
   },
-  "sourceAndIssues": {
-    "message": "ソースと課題"
-  },
   "whatsNew": {
     "message": "新着情報"
   },
   "whatGetsSent": {
-    "message": "送信される内容"
+    "message": "ファイルの中身を見る"
+  },
+  "cmdOpenPopup": {
+    "message": "Wikiweigher パネルを開く"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher のオン/オフを切り替える"
+  },
+  "weightAria": {
+    "message": "長さと出典の比重"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher が最適な言語を選ぶ方法。"
+  },
+  "ssDisplay": {
+    "message": "テーマ、アクセントカラー、カードの言語。"
+  },
+  "ssReading": {
+    "message": "あなたが読む言語と、カードを表示する場所。"
+  },
+  "ssSupport": {
+    "message": "最後の実行の内容と、問題の報告方法。"
+  },
+  "ssAbout": {
+    "message": "バージョン、リンク、新着情報。"
+  },
+  "noteCompleteness": {
+    "message": "正確に数える言語版の数です。多いほど時間がかかります。"
+  },
+  "noteCardLanguage": {
+    "message": "カード内の表示に使う言語です。"
+  },
+  "noteLanguagesYouRead": {
+    "message": "最適な版が別の言語の場合、カードに翻訳の案内が表示されます。"
+  },
+  "noteDrag": {
+    "message": "カードはヘッダーをドラッグして移動できます - 置いた位置は記憶されます。"
+  },
+  "noteReportPrivacy": {
+    "message": "ページのアドレスや閲覧履歴は含みません。GitHub用のファイルには記事名も含みません。"
+  },
+  "noteSettingsData": {
+    "message": "読み込み時は、適用する前にすべての値を確認します。"
+  },
+  "confirmReset": {
+    "message": "Wikiweigher のすべての設定を初期設定に戻しますか？"
+  },
+  "msgExported": {
+    "message": "書き出しました"
+  },
+  "msgImported": {
+    "message": "読み込みました"
+  },
+  "msgReset": {
+    "message": "初期設定に戻しました"
+  },
+  "msgBadFile": {
+    "message": "有効な設定ファイルではありません"
+  },
+  "msgNoClipboard": {
+    "message": "クリップボードにアクセスできませんでした"
+  },
+  "noteReportPick": {
+    "message": "レポートファイルを保存します。それを添付してください。"
+  },
+  "wayGithub": {
+    "message": "GitHub で課題を作成"
+  },
+  "wayGithubNote": {
+    "message": "公開：報告とファイルは誰でも見られます。GitHubアカウントが必要です。"
+  },
+  "wayEmail": {
+    "message": "メールで連絡"
+  },
+  "wayEmailNote": {
+    "message": "非公開。アカウントは不要です。"
+  },
+  "cardLangAuto": {
+    "message": "自動 - ブラウザの言語"
+  },
+  "aboutBlurb": {
+    "message": "ウィキペディアの記事が最も充実している言語を見つけます。"
+  },
+  "weightMix": {
+    "message": "長さ $1% / 出典 $2%"
+  },
+  "addLanguage": {
+    "message": "言語を追加"
+  },
+  "removeLanguage": {
+    "message": "$1を削除"
+  },
+  "preview": {
+    "message": "プレビュー"
+  },
+  "reportSaved": {
+    "message": "レポートを保存しました"
+  },
+  "attachMail": {
+    "message": "ダウンロードフォルダーからメールにドラッグして送信してください。"
+  },
+  "attachIssue": {
+    "message": "ダウンロードフォルダーからフォームにドラッグして送信してください。"
+  },
+  "sourceCode": {
+    "message": "ソースコード"
+  },
+  "madeBy": {
+    "message": "制作"
+  },
+  "slogan": {
+    "message": "私たちのツールがなくても生きていけます。ちょっとつまらないだけです。"
   }
 }

@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
-import { buildCard } from '../src/ui/card.js';
+import { buildCard, barWidths } from '../src/ui/card.js';
+import { t, LANGS, browserLangs, cardLanguage, translateTo } from '../src/ui/i18n.js';
+import { localName, nativeName } from '../src/ui/langNames.js';
+import { ACCENTS, accentInk } from '../src/ui/accents.js';
 
 const { document } = parseHTML('<!doctype html><html><body></body></html>');
 
@@ -31,7 +34,8 @@ test('ready card renders best block, every row, and controls', () => {
 
 test('best block names the winning language', () => {
   const card = buildCard(document, model, {});
-  assert.match(card.querySelector('.cx-best-name').textContent, /Deutsch/);
+  assert.match(card.querySelector('.cx-best-name').textContent, /German/);
+  assert.equal(card.querySelector('.cx-best-own').textContent, 'Deutsch', 'the native name sits beside it');
 });
 
 test('card renders in the override ui language, not the article language', () => {
@@ -57,7 +61,7 @@ test('a stay verdict keeps you where you are and offers nothing to open', () => 
 
 test('a switch verdict names the winner and offers to open it', () => {
   const card = buildCard(document, model, {});
-  assert.match(card.querySelector('.cx-best-name').textContent, /Deutsch/);
+  assert.match(card.querySelector('.cx-best-name').textContent, /German/);
   assert.equal(!!card.querySelector('.cx-open'), true, 'the hero offers to open the winner');
 });
 
@@ -66,7 +70,7 @@ test('the ranking still shows the higher scoring language while you stay', () =>
   const card = buildCard(document, stay, {});
   const rows = [...card.querySelectorAll('.cx-row')].map(r => r.textContent);
   assert.equal(rows.length, 3);
-  assert.match(rows[0], /Deutsch/);
+  assert.match(rows[0], /German/);
 });
 
 test('when the current language is the best, it is named and marked as yours', () => {
@@ -154,7 +158,7 @@ test('best sourced is surfaced when a different language has more references', (
   const card = buildCard(document, m, {});
   const sourced = card.querySelector('.cx-sourced');
   assert.ok(sourced, 'best-sourced line must be present');
-  assert.match(sourced.textContent, /fran/i, 'names the source winner (français)');
+  assert.match(sourced.textContent, /French/, 'names the source winner');
   assert.match(sourced.textContent, /174/, 'shows its reference count');
   const link = sourced.querySelector('[data-act="open"]');
   assert.ok(link && link.getAttribute('data-lang') === 'fr', 'source winner is clickable to open');
@@ -181,6 +185,68 @@ test('best sourced still shows when the CURRENT language is the overall best but
   assert.ok(card.querySelector('.cx-you'), 'current-is-best still marked as yours');
   const sourced = card.querySelector('.cx-sourced');
   assert.ok(sourced, 'best-sourced line must still appear even when current is the overall best');
-  assert.match(sourced.textContent, /fran/i);
+  assert.match(sourced.textContent, /French/);
   assert.match(sourced.textContent, /450/);
+});
+
+test('every card language fills in every label, in every state', () => {
+  assert.equal(LANGS.length, 20);
+  const near = { ...model, verdict: { type: 'stay', target: 'de', deltaPct: 4 } };
+  const error = { ...model, state: 'error', error: { kind: 'offline' }, ranked: [], best: null };
+  for (const uiLang of LANGS) {
+    for (const m of [model, near, error, { ...model, state: 'loading', ranked: [], best: null }, { ...model, minimized: true }]) {
+      const card = buildCard(document, { ...m, uiLang, total: 161 }, {});
+      assert.doesNotMatch(card.textContent, /undefined|null|NaN|[{}]/, uiLang);
+      for (const node of card.querySelectorAll('button, .cx-best-label, .cx-colhead span')) assert.ok((node.textContent + (node.getAttribute('aria-label') || '')).trim(), `${uiLang} has an empty label`);
+    }
+    if (uiLang === 'en') continue;
+    for (const key of ['bestBoth', 'nearBest', 'behindBest', 'alreadyOpen', 'overall', 'colWords']) assert.notEqual(t(uiLang, key), t('en', key), `${uiLang} ${key} is still English`);
+  }
+});
+
+test('language names come from Wikipedia first, then the browser, then the native name', () => {
+  assert.equal(localName('ab', 'de', 'Abchasisch'), 'Abchasisch');
+  assert.equal(localName('ab', 'sv', 'abchaziska'), 'Abchaziska');
+  assert.equal(localName('fr', 'sv'), 'Franska');
+  assert.equal(localName('be-tarask', 'en', 'Belarusian (Taraškievica orthography)'), 'Belarusian (Taraškievica)');
+  for (const code of ['cbk-zam', 'map-bms', 'nds-nl', 'xx-invalid-code!']) assert.ok(localName(code, 'en'));
+  const card = buildCard(document, { ...model, names: { de: { name: 'german', own: 'Deutsch!' } } }, {});
+  assert.equal(card.querySelector('.cx-best-name').textContent, 'German');
+  assert.equal(card.querySelector('.cx-best-own').textContent, 'Deutsch!');
+});
+
+test('bars follow the ranking and never leave 0 to 100', () => {
+  for (const weight of [0, 0.25, 0.5, 0.75, 1]) {
+    const w = barWidths(model.ranked, weight);
+    assert.equal(w[0], 100);
+    assert.ok(w.every((x, i) => x >= 0 && x <= 100 && (!i || x <= w[i - 1])), `${weight}: ${w}`);
+  }
+  assert.deepEqual(barWidths([]), []);
+  assert.deepEqual(barWidths([{ lang: 'en', words: 0, refs: 0, score: 0 }]), [100]);
+  assert.deepEqual(barWidths([{ lang: 'en', words: 0, refs: 0, score: 0 }, { lang: 'de', words: 0, refs: 0, score: 0 }]), [100, 100]);
+  assert.deepEqual(barWidths([{ size: 200, estimated: true }, { size: 50, estimated: true }]), [100, 25]);
+});
+
+test('the card speaks the browser language and translates into one you read', () => {
+  assert.equal(cardLanguage('auto', ['sv', 'en']), 'sv');
+  assert.equal(cardLanguage('auto', ['fi', 'de']), 'de');
+  assert.equal(cardLanguage('auto', []), 'en');
+  assert.equal(cardLanguage('ja', ['sv']), 'ja');
+  assert.equal(translateTo(['sv', 'en'], 'en'), 'en');
+  assert.equal(translateTo(['sv'], 'de'), 'sv');
+  assert.equal(translateTo([], 'simple'), 'en');
+  assert.equal(translateTo([], 'lzh'), 'zh');
+  assert.ok(browserLangs().every(l => /^[a-z]{2,3}$/.test(l)));
+});
+
+test('a reader of English is not offered a translation of Simple English', () => {
+  const simple = { lang: 'simple', words: 9000, refs: 300, score: 0.9 };
+  const m = { ...model, ranked: [simple, ...model.ranked], best: simple, bestSourced: simple, verdict: { type: 'switch', target: 'simple', deltaPct: 50 } };
+  assert.equal(buildCard(document, m, {}).querySelector('.cx-translate'), null);
+});
+
+test('text on every accent color is readable', () => {
+  for (const name of Object.keys(ACCENTS)) assert.match(accentInk(name), /^#(ffffff|14161b)$/);
+  assert.equal(accentInk('blue'), '#ffffff');
+  assert.equal(accentInk('amber'), '#14161b');
 });

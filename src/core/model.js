@@ -7,7 +7,7 @@ export function buildModel(state) {
   const estimated = [];
   for (const l of state.langs) {
     const ex = state.exact[l.lang];
-    if (ex) analyzed.push({ lang: l.lang, words: ex.words, refs: ex.refs, depth: calibratedDepth(l.lang, ex.words), sections: ex.sections, images: ex.images, badge: l.badge });
+    if (ex) analyzed.push({ lang: l.lang, words: Math.round(calibratedDepth(l.lang, ex.words)), refs: ex.refs, depth: calibratedDepth(l.lang, ex.words), sections: ex.sections, images: ex.images, badge: l.badge });
     else estimated.push({ lang: l.lang, size: state.sizes[l.lang] || 0 });
   }
 
@@ -26,7 +26,7 @@ export function buildModel(state) {
     const s = score(estimated.map(e => ({ lang: e.lang, words: e.size, refs: 0 })), { weight: 1, currentLang: state.current });
     best = s.best;
     verdict = s.verdict;
-    ranked = s.ranked.map(r => ({ lang: r.lang, words: null, refs: null, score: r.score, estimated: true }));
+    ranked = s.ranked.map(r => ({ lang: r.lang, words: null, refs: null, size: r.words, score: r.score, estimated: true }));
   }
 
   ranked = ranked.slice(0, cap);
@@ -43,6 +43,7 @@ export function buildModel(state) {
     minimized: state.minimized,
     total: state.total,
     shown: (state.langs || []).length,
-    uiLang: state.uiLang
+    uiLang: state.uiLang,
+    names: Object.fromEntries(state.langs.map(l => [l.lang, l]))
   };
 }

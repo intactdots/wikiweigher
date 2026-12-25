@@ -33,25 +33,16 @@
     "message": "来源最充分"
   },
   "completeness": {
-    "message": "分析深度"
-  },
-  "depthEssential": {
-    "message": "精简"
-  },
-  "depthStandard": {
-    "message": "标准"
-  },
-  "depthThorough": {
-    "message": "彻底"
+    "message": "要测量的语言数"
   },
   "fineWeight": {
-    "message": "精细权重"
+    "message": "精确比例"
   },
   "axisSources": {
     "message": "来源"
   },
   "axisDepth": {
-    "message": "篇幅"
+    "message": "长度"
   },
   "theme": {
     "message": "主题"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "在维基百科条目上显示"
   },
-  "allSettings": {
-    "message": "全部设置"
+  "menuSettings": {
+    "message": "设置"
+  },
+  "menuTutorial": {
+    "message": "教程"
+  },
+  "mailByHand": {
+    "message": "没有邮件应用？请将文件发送至："
   },
   "reportBug": {
     "message": "报告错误"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "评分"
   },
-  "sourceAndIssues": {
-    "message": "源代码与问题"
-  },
   "whatsNew": {
     "message": "更新内容"
   },
   "whatGetsSent": {
-    "message": "将发送的内容"
+    "message": "查看文件内容"
+  },
+  "cmdOpenPopup": {
+    "message": "打开 Wikiweigher 面板"
+  },
+  "cmdToggle": {
+    "message": "开启或关闭 Wikiweigher"
+  },
+  "weightAria": {
+    "message": "长度与来源的权衡"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher 如何选出最佳语言。"
+  },
+  "ssDisplay": {
+    "message": "主题、强调色和卡片语言。"
+  },
+  "ssReading": {
+    "message": "你阅读的语言，以及卡片显示在哪里。"
+  },
+  "ssSupport": {
+    "message": "最近一次运行的情况，以及如何报告问题。"
+  },
+  "ssAbout": {
+    "message": "版本、链接和更新内容。"
+  },
+  "noteCompleteness": {
+    "message": "对多少个语言版本进行精确统计。数量越多，耗时越长。"
+  },
+  "noteCardLanguage": {
+    "message": "卡片自身文字所用的语言。"
+  },
+  "noteLanguagesYouRead": {
+    "message": "如果最佳版本是其他语言，卡片会提供翻译。"
+  },
+  "noteDrag": {
+    "message": "拖动卡片标题栏即可移动 - 它会记住你放置的位置。"
+  },
+  "noteReportPrivacy": {
+    "message": "不含页面地址和阅读记录。用于 GitHub 的文件也不含条目名称。"
+  },
+  "noteSettingsData": {
+    "message": "导入时会先检查每个值再应用。"
+  },
+  "confirmReset": {
+    "message": "要将 Wikiweigher 的所有设置恢复默认吗？"
+  },
+  "msgExported": {
+    "message": "已导出"
+  },
+  "msgImported": {
+    "message": "已导入"
+  },
+  "msgReset": {
+    "message": "已恢复默认"
+  },
+  "msgBadFile": {
+    "message": "不是有效的设置文件"
+  },
+  "msgNoClipboard": {
+    "message": "无法访问剪贴板"
+  },
+  "noteReportPick": {
+    "message": "我们会保存一个报告文件，由你来附上。"
+  },
+  "wayGithub": {
+    "message": "在 GitHub 提交问题"
+  },
+  "wayGithubNote": {
+    "message": "公开：所有人都能看到报告和文件。需要 GitHub 账号。"
+  },
+  "wayEmail": {
+    "message": "给我们发邮件"
+  },
+  "wayEmailNote": {
+    "message": "私密，无需账号。"
+  },
+  "cardLangAuto": {
+    "message": "自动 - 浏览器语言"
+  },
+  "aboutBlurb": {
+    "message": "找出你所看的维基百科条目内容最好的语言版本。"
+  },
+  "weightMix": {
+    "message": "长度 $1% / 来源 $2%"
+  },
+  "addLanguage": {
+    "message": "添加语言"
+  },
+  "removeLanguage": {
+    "message": "移除$1"
+  },
+  "preview": {
+    "message": "预览"
+  },
+  "reportSaved": {
+    "message": "报告已保存"
+  },
+  "attachMail": {
+    "message": "从“下载”文件夹拖到邮件中，然后发送。"
+  },
+  "attachIssue": {
+    "message": "从“下载”文件夹拖到表单中，然后提交。"
+  },
+  "sourceCode": {
+    "message": "源代码"
+  },
+  "madeBy": {
+    "message": "制作"
+  },
+  "slogan": {
+    "message": "没有我们的工具，生活照样继续，只是少了点乐趣。"
   }
 }

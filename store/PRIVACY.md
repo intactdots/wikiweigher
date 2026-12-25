@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-08-19
+Last updated: 2026-12-25
 
 ## The short version
 
@@ -22,9 +22,8 @@ The extension itself requests data from no other host, and runs no server of its
 
 Some buttons open a new tab, and only when you press them. The card's translate link opens
 Google Translate with the public Wikipedia address of that article. The two Report a bug
-buttons open either a prefilled GitHub issue or your mail app addressed to
-support@intactdots.com, and you see the whole report first. The About page links to the
-source repository, and the Rate link opens this extension's page on the Chrome Web Store.
+buttons open either a GitHub issue or your mail app addressed to support@intactdots.com. The About page links to the
+source repository and to our GitHub page, and the Rate link opens this extension's page in the store for your browser.
 Press none of them and none of those places is contacted.
 
 ## What it stores, and where
@@ -39,10 +38,10 @@ below.
 | The card's position, and whether it starts minimized | So the card reappears where you left it |
 | A measurement cache | So revisiting an article does not re-measure it; entries expire after 7 days, and the whole cache is dropped once the extension's local storage reaches 2 MB |
 | Diagnostics from the last run | So a bug report can describe what actually happened |
-| A recent debug log, up to 400 lines | What the extension did on each run, so a bug report can describe it. Only the error and warning lines are ever put into a report |
-| Rating prompt state | How many articles have been ranked, and whether you already answered, so the review prompt is shown once and then respects your answer |
+| The last 20 runs | Steps, timings, which Wikipedia requests failed, window size and card position, without the article's name, so a bug report can explain a problem you may not have seen |
+| A recent debug log, up to 400 lines | What the extension did on each run, so a bug report can describe it. Up to 200 lines go into a report file |
+| Rating prompt state | How many articles have been ranked, when that started, when you were last asked and whether you answered, so the question stays rare and stops once you answer. Nobody else sees this |
 | The settings format version | So an update can migrate older settings instead of discarding them |
-| A flag saying the extension just updated | So the toolbar icon can show a dot until you open it once |
 
 ## Permissions
 
@@ -57,16 +56,23 @@ anonymous cross-origin request, which needs no host permission of its own.
 
 ## Bug reports
 
-Nothing is sent automatically. A report is only created when you press the button, and the
-complete report is displayed to you before anything opens.
+Nothing is sent automatically. When you press Email us or Open a GitHub issue, the extension
+saves a report file (a zip with three text files) on your computer. It is sent only if you
+attach it yourself. You can read its contents first, on the Support page or by opening it.
 
-A report contains: the extension version, the wiki hostname (for example
-`en.wikipedia.org`), the article title and language, your browser name and major version,
-your operating system, the settings you changed from their defaults, what the extension
-measured, and recent error messages.
+The file contains: the extension version, your browser and its major version, your operating
+system, your browser's languages, the settings you changed, whether the extension may run on
+Wikipedia, how much storage it uses, the last article's title, wiki and measurements, the
+steps, timings and Wikipedia answers of up to 20 recent runs, the window size and card
+position, and recent log lines. The runs show the wiki and the languages measured, never the
+article.
 
-A report never contains the full page address, your browsing history, your IP address, or
-anything that identifies you.
+GitHub issues are public, and so is any file attached to one. The file made for GitHub
+therefore leaves out the article's title, its measurements and your list of languages. The
+form shows the title in its own field, where you can clear it. Email reaches only us.
+
+A report never contains page addresses, a list of the articles you read, your IP address, or
+your name.
 
 ## Children
 

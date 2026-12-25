@@ -3,8 +3,9 @@
 ## Reporting a bug
 
 Use the extension, not the issue form. Open Wikiweigher's settings, go to **Support**,
-and under **Report a bug** press **Open a GitHub issue**. That fills in the diagnostics for you, and a report with
-diagnostics gets fixed considerably faster than one without.
+and under **Report a bug** press **Open a GitHub issue**. That saves a report
+file on your computer. Drag it into the form: a report with the file gets fixed considerably
+faster than one without.
 
 Disagreeing with which language was ranked best is not a bug. Open a Discussion with the
 article and the two languages instead.
@@ -32,7 +33,8 @@ Tests split by what they need:
 | `npm run test:report` | Chrome, network | before a release |
 | `npm run test:a11y` | Chrome, network | before a release |
 | `npm run test:polish` | Chrome, network | before a release |
-| `npm run test:a11y` | Chrome, network | before a release |
+| `npm run test:firefox` | nothing | every change |
+| `npm run test:firefox:live` | Firefox, network | before a release |
 | `LIVE=1 npm run test:live` | network | occasionally |
 
 Without `LIVE=1` the live tests silently skip and report as passing. The unit suite is
@@ -53,7 +55,7 @@ testable without a browser.
 | Verbosity factors | `src/core/verbosity.js` |
 | Settings validation and defaults | `src/settings/schema.js` |
 | What a bug report may contain | `src/core/diagnostics.js` |
-| The issue and mailto report | `src/core/report.js` |
+| The report file, issue and email | `src/core/report.js` |
 
 ## House rules
 
@@ -66,9 +68,8 @@ testable without a browser.
 
 The card and the settings pages are translated by different mechanisms, on purpose.
 
-**The card** follows the *article's* language, because someone reading Japanese Wikipedia
-wants a Japanese card whatever their browser is set to. Its strings live in
-`src/ui/i18n.js`, keyed by language code.
+**The card** follows the browser's language too, unless you pick another one in settings. Its
+strings live in `src/ui/i18n.js`, keyed by language code.
 
 **The popup and settings pages** follow the *browser's* language, through Chrome's own
 `_locales` mechanism. The welcome page is English only.
