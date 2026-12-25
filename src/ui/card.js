@@ -1,10 +1,10 @@
 import { STYLES } from './styles.js';
 import { ICONS } from './icons.js';
-import { nativeName, englishName } from './langNames.js';
+import { nativeName, localName } from './langNames.js';
 import { t } from './i18n.js';
-import { accentHex } from './accents.js';
+import { accentHex, accentInk } from './accents.js';
 
-const RTL = new Set(['ar', 'fa', 'he', 'ur', 'ps', 'sd', 'ckb', 'yi', 'dv', 'arz', 'azb', 'ckb']);
+const RTL = new Set(['ar', 'fa', 'he', 'ur', 'ps', 'sd', 'ckb', 'yi', 'dv', 'arz', 'azb']);
 
 function fmtK(n) {
   if (n == null) return '';
@@ -27,17 +27,34 @@ function iconBtn(doc, act, label, icon) {
   return el(doc, 'button', { class: 'cx-icon-btn', 'data-act': act, 'aria-label': label, html: icon });
 }
 
+function tag(doc, L) {
+  return el(doc, 'span', { class: 'cx-you', text: cap(t(L, 'here'), L) });
+}
+
+function cap(text, L) {
+  return text.charAt(0).toLocaleUpperCase(L) + text.slice(1);
+}
+
 function badgeEl(doc, lang, badge) {
   return el(doc, 'span', { class: 'cx-badge cx-badge-' + badge, text: '★', title: t(lang, badge) });
 }
 
+function nameOf(model, code) {
+  return localName(code, model.uiLang || model.current, model.names?.[code]?.name);
+}
+
+function ownName(model, code) {
+  return model.names?.[code]?.own || nativeName(code);
+}
+
 function reads(model, lang) {
-  return (model.settings?.languagesIRead || []).includes(lang);
+  const list = model.settings?.languagesIRead || [];
+  return list.includes(lang) || list.includes(lang === 'simple' ? 'en' : lang === 'be-tarask' ? 'be' : lang);
 }
 
 function head(doc, lang) {
   return el(doc, 'div', { class: 'cx-head', 'data-drag-handle': '1' }, [
-    el(doc, 'span', { class: 'cx-head-title', html: ICONS.world + '<span>Wikiweigher</span>' }),
+    el(doc, 'span', { class: 'cx-head-title', html: ICONS.logo + '<span>Wikiweigher</span>' }),
     el(doc, 'span', { class: 'cx-spacer' }),
     iconBtn(doc, 'min', t(lang, 'minimize'), ICONS.minus),
     iconBtn(doc, 'close', t(lang, 'close'), ICONS.x)
@@ -49,77 +66,97 @@ function reasonText(L, best) {
   return `${fmtK(best.words)} ${t(L, 'words')} · ${best.refs} ${t(L, 'refsWord')}`;
 }
 
-function sourcedLine(doc, L, model, shownLang) {
+function sourcedLine(doc, L, model, shown) {
   const bs = model.bestSourced;
-  if (!bs || !model.best || bs.lang === shownLang || !(bs.refs > model.best.refs)) return null;
-  const isCur = bs.lang === model.current;
-  const link = el(doc, 'button', { class: 'cx-sourced-link', 'data-act': 'open', 'data-lang': bs.lang }, [
-    el(doc, 'span', { text: nativeName(bs.lang) + ' · ' + bs.refs + ' ' }),
-    el(doc, 'span', { html: ICONS.external })
-  ]);
-  const kids = [
+  if (!bs || !(bs.refs > shown.refs)) return null;
+  const text = `${nameOf(model, bs.lang)} · ${bs.refs}`;
+  const target = bs.lang === model.current
+    ? el(doc, 'span', { class: 'cx-sourced-link', text }, [tag(doc, L)])
+    : el(doc, 'button', { class: 'cx-sourced-link', 'data-act': 'open', 'data-lang': bs.lang }, [
+      el(doc, 'span', { text }),
+      el(doc, 'span', { html: ICONS.external })
+    ]);
+  return el(doc, 'div', { class: 'cx-sourced' }, [
     el(doc, 'span', { class: 'cx-sourced-icon', html: ICONS.bookmark }),
     el(doc, 'span', { class: 'cx-sourced-label', text: t(L, 'bestSourcedLabel') }),
-    link
-  ];
-  if (isCur) kids.push(el(doc, 'span', { class: 'cx-you', text: t(L, 'here') }));
-  return el(doc, 'div', { class: 'cx-sourced' }, kids);
+    target
+  ]);
 }
 
 function hero(doc, model) {
   const L = model.uiLang || model.current;
-  const staying = model.verdict?.type === 'stay';
-  const onCurrent = staying && (model.ranked || []).find(r => r.lang === model.current);
-  const best = onCurrent || model.best;
-  const isCurrentBest = best.lang === model.current;
+  const current = (model.ranked || []).find(r => r.lang === model.current);
+  const staying = model.verdict?.type === 'stay' && current;
+  const shown = staying || model.best;
+  const top = shown.lang === model.best.lang;
+  const sourced = sourcedLine(doc, L, model, shown);
+  const name = nameOf(model, shown.lang);
+  const own = ownName(model, shown.lang);
 
-  const nameRow = [
-    el(doc, 'span', { class: 'cx-best-name', text: nativeName(best.lang) }),
-    best.badge ? badgeEl(doc, L, best.badge) : null
-  ];
-  if (isCurrentBest) {
-    nameRow.push(el(doc, 'span', { class: 'cx-you', text: t(L, 'here') }));
-    nameRow.push(el(doc, 'span', { class: 'cx-spacer' }));
-  } else {
-    nameRow.push(el(doc, 'span', { class: 'cx-best-en', text: englishName(best.lang) }));
-    nameRow.push(el(doc, 'span', { class: 'cx-spacer' }));
-    nameRow.push(el(doc, 'button', { class: 'cx-open', 'data-act': 'open', 'data-lang': best.lang, html: t(L, 'open') + ' ' + ICONS.external }));
-  }
-
+  const label = !top ? 'nearBest' : sourced ? 'bestOverall' : 'bestBoth';
+  const title = el(doc, 'div', { class: 'cx-best-title' }, [
+    el(doc, 'span', { class: 'cx-best-name', text: name }),
+    own.toLowerCase() === name.toLowerCase() ? null : el(doc, 'span', { class: 'cx-best-own', lang: shown.lang, text: own }),
+    shown.badge ? badgeEl(doc, L, shown.badge) : null
+  ]);
+  const action = staying
+    ? el(doc, 'span', { class: 'cx-now', html: ICONS.check + `<span>${t(L, 'alreadyOpen')}</span>` })
+    : el(doc, 'button', { class: 'cx-open', 'data-act': 'open', 'data-lang': shown.lang, html: t(L, 'open') + ' ' + ICONS.external });
   const kids = [
-    el(doc, 'div', { class: 'cx-best-label', text: t(L, 'bestOverall') }),
-    el(doc, 'div', { class: 'cx-best-main' }, nameRow)
+    el(doc, 'div', { class: 'cx-best-label', text: t(L, label) }),
+    el(doc, 'div', { class: 'cx-best-main' }, [title, action]),
+    el(doc, 'div', { class: 'cx-best-reason', text: reasonText(L, shown) })
   ];
-  if (isCurrentBest) {
-    kids.push(el(doc, 'div', { class: 'cx-best-reason', text: t(L, 'amongBestSub') }));
-  } else {
-    kids.push(el(doc, 'div', { class: 'cx-best-reason', text: reasonText(L, best) }));
-    if (!reads(model, best.lang)) {
-      kids.push(el(doc, 'button', { class: 'cx-translate', 'data-act': 'translate', 'data-lang': best.lang, html: ICONS.translate + ' ' + t(L, 'translate') }));
-    }
+  if (!top) kids.push(el(doc, 'div', { class: 'cx-best-reason', text: t(L, 'behindBest', { best: nameOf(model, model.best.lang) }) }));
+  if (!staying && !reads(model, shown.lang)) {
+    kids.push(el(doc, 'button', { class: 'cx-translate', 'data-act': 'translate', 'data-lang': shown.lang, html: ICONS.translate + ' ' + t(L, 'translate') }));
   }
-  const sourced = sourcedLine(doc, L, model, best.lang);
-  if (sourced) kids.push(sourced);
+  kids.push(sourced);
   return el(doc, 'div', { class: 'cx-best' }, kids);
 }
 
-function row(doc, model, l) {
+export function barWidths(ranked, weight = 0.5) {
+  if (!ranked.length) return [];
+  if (ranked[0].estimated) {
+    const biggest = Math.max(...ranked.map(l => l.size || 0)) || 1;
+    return ranked.map(l => 100 * (l.size || 0) / biggest);
+  }
+  const depth = l => l.depth ?? l.words;
+  const mostDepth = Math.max(...ranked.map(depth)) || 1;
+  const mostRefs = Math.max(...ranked.map(l => l.refs)) || 1;
+  const share = l => weight * depth(l) / mostDepth + (1 - weight) * l.refs / mostRefs;
+  const first = ranked[0];
+  const last = ranked[ranked.length - 1];
+  const low = Math.min(1, share(last) / (share(first) || 1));
+  const span = (first.score - last.score) || 1;
+  return ranked.map(l => 100 * (low + (1 - low) * (first.score === last.score ? 1 : (l.score - last.score) / span)));
+}
+
+function row(doc, model, l, width) {
   const L = model.uiLang || model.current;
   const isCur = l.lang === model.current;
-  let cls = 'cx-row';
-  if (isCur) cls += ' cx-current';
-  if (model.best && l.lang === model.best.lang) cls += ' cx-top';
-  const stat = l.estimated ? '~ · ~' : `${fmtK(l.words)} · ${l.refs ?? '-'}`;
-  const fill = el(doc, 'span', { class: 'cx-bar-fill', style: `width:${Math.round((l.score || 0) * 100)}%` });
-  const nameKids = [el(doc, 'span', { class: 'cx-name-text', text: nativeName(l.lang) })];
-  if (l.badge) nameKids.push(badgeEl(doc, L, l.badge));
-  if (isCur) nameKids.push(el(doc, 'span', { class: 'cx-you', text: t(L, 'here') }));
-  const aria = `${englishName(l.lang)}${isCur ? ' (' + t(L, 'current') + ')' : ''}${l.estimated ? '' : ', ' + l.words + ' ' + t(L, 'words')}${l.badge ? ', ' + t(L, l.badge) : ''}`;
-  return el(doc, 'button', { class: cls, 'data-act': 'lang', 'data-lang': l.lang, title: englishName(l.lang), 'aria-label': aria }, [
+  const name = nameOf(model, l.lang);
+  const words = name.split(' ');
+  const end = [doc.createTextNode(words.pop())];
+  if (l.badge) end.push(badgeEl(doc, L, l.badge));
+  if (isCur) end.push(tag(doc, L));
+  const nameKids = [words.length ? doc.createTextNode(words.join(' ') + ' ') : null, el(doc, 'span', { class: 'cx-keep' }, end)];
+  const aria = `${name}${isCur ? ' (' + t(L, 'current') + ')' : ''}${l.estimated ? '' : `, ${l.words} ${t(L, 'words')}, ${l.refs ?? 0} ${t(L, 'refsWord')}`}${l.badge ? ', ' + t(L, l.badge) : ''}`;
+  return el(doc, 'button', { class: isCur ? 'cx-row cx-current' : 'cx-row', 'data-act': 'lang', 'data-lang': l.lang, title: ownName(model, l.lang), 'aria-label': aria }, [
     el(doc, 'span', { class: 'cx-row-name' }, nameKids),
-    el(doc, 'span', { class: 'cx-bar' }, [fill]),
-    el(doc, 'span', { class: 'cx-row-stat', text: stat })
+    el(doc, 'span', { class: 'cx-bar' }, [el(doc, 'span', { class: 'cx-bar-fill', style: `width:${width.toFixed(1)}%` })]),
+    el(doc, 'span', { class: 'cx-num', text: l.estimated ? '…' : fmtK(l.words) }),
+    el(doc, 'span', { class: 'cx-num', text: l.estimated ? '…' : String(l.refs ?? '-') })
   ]);
+}
+
+function list(doc, model) {
+  const ranked = model.ranked || [];
+  if (!ranked.length) return null;
+  const L = model.uiLang || model.current;
+  const widths = barWidths(ranked, model.settings?.weight);
+  const head = el(doc, 'div', { class: 'cx-colhead' }, ['language', 'overall', 'colWords', 'colRefs'].map(k => el(doc, 'span', { text: cap(t(L, k), L) })));
+  return el(doc, 'div', { class: 'cx-rows' }, [head, ...ranked.map((l, i) => row(doc, model, l, widths[i]))]);
 }
 
 const ERROR_KEY = { network: 'errNetwork', timeout: 'errTimeout', offline: 'errOffline', unknown: 'errUnknown' };
@@ -142,10 +179,12 @@ function rateBanner(doc, model) {
   const L = model.uiLang || model.current;
   return el(doc, 'div', { class: 'cx-rate' }, [
     el(doc, 'span', { class: 'cx-rate-star', text: '★' }),
-    el(doc, 'span', { class: 'cx-rate-text', text: t(L, 'enjoying') }),
-    el(doc, 'button', { class: 'cx-rate-btn cx-rate-pri', 'data-act': 'rate', text: t(L, 'rateIt') }),
-    el(doc, 'button', { class: 'cx-rate-btn', 'data-act': 'rate-later', text: t(L, 'later') }),
-    el(doc, 'button', { class: 'cx-icon-btn cx-rate-x', 'data-act': 'rate-never', 'aria-label': t(L, 'noThanks'), html: ICONS.x })
+    el(doc, 'span', { class: 'cx-rate-text' }, [el(doc, 'b', { text: t(L, 'enjoying') }), el(doc, 'small', { text: t(L, 'rateWhy') })]),
+    el(doc, 'button', { class: 'cx-icon-btn cx-rate-x', 'data-act': 'rate-never', 'aria-label': t(L, 'noThanks'), html: ICONS.x }),
+    el(doc, 'span', { class: 'cx-rate-acts' }, [
+      el(doc, 'button', { class: 'cx-rate-btn cx-rate-pri', 'data-act': 'rate', text: t(L, 'rateIt') }),
+      el(doc, 'button', { class: 'cx-rate-btn', 'data-act': 'rate-later', text: t(L, 'later') })
+    ])
   ]);
 }
 
@@ -160,12 +199,12 @@ function foot(doc, model) {
 
 function pill(doc, model) {
   const L = model.uiLang || model.current;
-  const label = model.best ? nativeName(model.best.lang) : '…';
+  const label = model.best ? nameOf(model, model.best.lang) : '…';
   const theme = model.settings?.theme;
-  const props = { class: 'cx-pill', 'data-act': 'restore', 'data-drag-handle': '1', style: `--cx-acc:${accentHex(model.settings?.accent)}`, 'aria-label': t(L, 'openApp') };
+  const props = { class: 'cx-pill', 'data-act': 'restore', 'data-drag-handle': '1', style: `--cx-acc:${accentHex(model.settings?.accent)};--cx-ink:${accentInk(model.settings?.accent)}`, 'aria-label': t(L, 'openApp') };
   if (theme && theme !== 'auto') props['data-theme'] = theme;
   return el(doc, 'button', props, [
-    el(doc, 'span', { html: ICONS.world }),
+    el(doc, 'span', { class: 'cx-pill-logo', html: ICONS.logo }),
     el(doc, 'span', { text: t(L, 'best') + ': ' + label }),
     el(doc, 'span', { html: ICONS.chevronUp })
   ]);
@@ -174,7 +213,7 @@ function pill(doc, model) {
 function shell(doc, model, kids) {
   const L = model.uiLang || model.current;
   const theme = model.settings?.theme;
-  const props = { class: 'cx-card', dir: RTL.has(L) ? 'rtl' : 'ltr', role: 'complementary', style: `--cx-acc:${accentHex(model.settings?.accent)}`, 'aria-label': t(L, 'openApp') };
+  const props = { class: 'cx-card', dir: RTL.has(L) ? 'rtl' : 'ltr', role: 'complementary', style: `--cx-acc:${accentHex(model.settings?.accent)};--cx-ink:${accentInk(model.settings?.accent)}`, 'aria-label': t(L, 'openApp') };
   if (theme && theme !== 'auto') props['data-theme'] = theme;
   return el(doc, 'div', props, kids);
 }
@@ -186,13 +225,7 @@ export function buildCard(doc, model, handlers = {}) {
   let heroEl;
   if (model.state === 'ready') heroEl = hero(doc, model);
   else heroEl = el(doc, 'div', { class: 'cx-loading', text: model.state === 'estimated' ? t(L, 'ranking') : t(L, 'finding') });
-  const colhead = el(doc, 'div', { class: 'cx-colhead' }, [
-    el(doc, 'span', { text: t(L, 'language') }),
-    el(doc, 'span', { class: 'cx-spacer' }),
-    el(doc, 'span', { class: 'cx-colhead-stat', text: t(L, 'wordsRefs') })
-  ]);
-  const rows = el(doc, 'div', { class: 'cx-rows' }, (model.ranked || []).map(l => row(doc, model, l)));
-  return shell(doc, model, [head(doc, L), heroEl, colhead, rows, rateBanner(doc, model), foot(doc, model)]);
+  return shell(doc, model, [head(doc, L), heroEl, list(doc, model), rateBanner(doc, model), foot(doc, model)]);
 }
 
 function bind(node, handlers) {

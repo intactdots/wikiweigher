@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getQualityBadges, dbnameFor, entitiesUrl } from '../src/core/wikidata.js';
+import { getQualityBadges, dbnameFor, entitiesUrl, wikidataIdUrl } from '../src/core/wikidata.js';
 
 test('dbnameFor derives the dbname from the site host', () => {
   assert.equal(dbnameFor('en.wikipedia.org'), 'enwiki');
@@ -56,4 +56,10 @@ test('the wikidata entities url does not send maxlag', () => {
   assert.doesNotMatch(entitiesUrl('Q513'), /maxlag/,
     'wikidata counts query-service lag against maxlag, which silently kills badge lookups');
   assert.match(entitiesUrl('Q513'), /origin=\*/);
+});
+
+test('the lookup goes to the real address when it differs from the language code', () => {
+  assert.equal(new URL(wikidataIdUrl('nb', 'Oslo')).host, 'no.wikipedia.org');
+  assert.equal(new URL(wikidataIdUrl('gsw', 'Bern')).host, 'als.wikipedia.org');
+  assert.equal(new URL(wikidataIdUrl('en', 'Oslo')).host, 'en.wikipedia.org');
 });

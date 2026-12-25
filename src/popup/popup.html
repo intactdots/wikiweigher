@@ -10,17 +10,15 @@
   <div class="hd">
     <img src="../../icons/icon48.png" class="logo" alt="">
     <span class="name">Wikiweigher</span>
+    <label class="toggle" title="Show on Wikipedia articles" data-i18n-attr="title:showOnArticles">
+      <input type="checkbox" id="enabled" aria-label="Show on Wikipedia articles" data-i18n-attr="aria-label:showOnArticles">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
   </div>
-
-  <label class="toggle">
-    <span class="toggle-label" data-i18n="showOnArticles">Show on Wikipedia articles</span>
-    <input type="checkbox" id="enabled">
-    <span class="switch" aria-hidden="true"></span>
-  </label>
 
   <div class="sec">
     <div class="sec-title" data-i18n="paneRanking">Ranking</div>
-    <div class="segs" id="presets">
+    <div class="segs" id="presets" role="group" aria-label="Ranking" data-i18n-attr="aria-label:paneRanking">
       <button type="button" data-p="balanced" data-i18n="presetBalanced">Balanced</button>
       <button type="button" data-p="complete" data-i18n="presetComplete">Complete</button>
       <button type="button" data-p="sourced" data-i18n="presetSourced">Sourced</button>
@@ -28,18 +26,18 @@
   </div>
 
   <div class="sec">
-    <div class="sec-title" data-i18n="completeness">Completeness</div>
-    <div class="segs" id="completeness">
-      <button type="button" data-a="6" data-i18n="depthEssential">Essential</button>
-      <button type="button" data-a="12" data-i18n="depthStandard">Standard</button>
-      <button type="button" data-a="24" data-i18n="depthThorough">Thorough</button>
+    <div class="sec-title" data-i18n="completeness">Languages to measure</div>
+    <div class="segs" id="completeness" role="group" aria-label="Languages to measure" data-i18n-attr="aria-label:completeness">
+      <button type="button" data-a="6">6</button>
+      <button type="button" data-a="12">12</button>
+      <button type="button" data-a="24">24</button>
     </div>
   </div>
 
-  <button class="more" id="more" type="button" data-i18n="allSettings">All settings</button>
-
-  <div class="pfoot">
-    <button class="plink" id="about" type="button" data-i18n="paneAbout">About</button>
+  <div class="menu">
+    <button id="more" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.6h3.4l.5 2.4 1.6.9 2.300-.8 1.700 3-1.800 1.600v1.800l1.800 1.600-1.700 3-2.300-.8-1.600.9-.5 2.400h-3.400l-.5-2.400-1.600-.9-2.300.8-1.700-3L6 12.500v-1.800L4.200 9.100l1.700-3 2.300.8 1.600-.9z"/><circle cx="12" cy="11.600" r="2.700"/></svg><span data-i18n="menuSettings">Settings</span></button>
+    <button id="tutorial" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg><span data-i18n="menuTutorial">Tutorial</span></button>
+    <button id="rate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.300 5.800.8-4.200 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.200-4.100 5.800-.8z"/></svg><span data-i18n="rateIt">Rate it</span></button>
   </div>
 
   <script src="../ui/boot.js"></script>

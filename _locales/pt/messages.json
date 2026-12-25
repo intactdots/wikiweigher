@@ -33,25 +33,16 @@
     "message": "Melhor referenciado"
   },
   "completeness": {
-    "message": "Abrangência"
-  },
-  "depthEssential": {
-    "message": "Essencial"
-  },
-  "depthStandard": {
-    "message": "Padrão"
-  },
-  "depthThorough": {
-    "message": "Detalhado"
+    "message": "Idiomas a medir"
   },
   "fineWeight": {
-    "message": "Peso fino"
+    "message": "Proporção exata"
   },
   "axisSources": {
     "message": "Fontes"
   },
   "axisDepth": {
-    "message": "Profundidade"
+    "message": "Extensão"
   },
   "theme": {
     "message": "Tema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Mostrar em artigos da Wikipédia"
   },
-  "allSettings": {
-    "message": "Todas as configurações"
+  "menuSettings": {
+    "message": "Configurações"
+  },
+  "menuTutorial": {
+    "message": "Tutorial"
+  },
+  "mailByHand": {
+    "message": "Sem aplicação de e-mail? Envie o ficheiro para:"
   },
   "reportBug": {
     "message": "Relatar um erro"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Avaliar"
   },
-  "sourceAndIssues": {
-    "message": "Código e problemas"
-  },
   "whatsNew": {
     "message": "Novidades"
   },
   "whatGetsSent": {
-    "message": "O que é enviado"
+    "message": "Ver o que está no ficheiro"
+  },
+  "cmdOpenPopup": {
+    "message": "Abrir o painel do Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Ativar ou desativar o Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Extensão versus fontes"
+  },
+  "ssRanking": {
+    "message": "Como o Wikiweigher decide o melhor idioma."
+  },
+  "ssDisplay": {
+    "message": "Tema, cor de destaque e idioma do cartão."
+  },
+  "ssReading": {
+    "message": "Idiomas que você lê e onde o cartão aparece."
+  },
+  "ssSupport": {
+    "message": "O que aconteceu na última análise e como relatar um problema."
+  },
+  "ssAbout": {
+    "message": "Versão, links e novidades."
+  },
+  "noteCompleteness": {
+    "message": "Quantas versões em outros idiomas são contadas com exatidão. Mais demora mais."
+  },
+  "noteCardLanguage": {
+    "message": "O idioma dos rótulos do próprio cartão."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Se a melhor versão estiver em outro idioma, o cartão oferece uma tradução."
+  },
+  "noteDrag": {
+    "message": "Arraste o cartão pelo cabeçalho para movê-lo - ele lembra onde você o deixou."
+  },
+  "noteReportPrivacy": {
+    "message": "Sem endereços de páginas nem histórico de leitura. O ficheiro para o GitHub também não inclui o nome do artigo."
+  },
+  "noteSettingsData": {
+    "message": "A importação verifica cada valor antes de aplicá-lo."
+  },
+  "confirmReset": {
+    "message": "Restaurar todas as configurações do Wikiweigher para o padrão?"
+  },
+  "msgExported": {
+    "message": "Exportado"
+  },
+  "msgImported": {
+    "message": "Importado"
+  },
+  "msgReset": {
+    "message": "Padrões restaurados"
+  },
+  "msgBadFile": {
+    "message": "Não é um arquivo de configurações válido"
+  },
+  "msgNoClipboard": {
+    "message": "Não foi possível acessar a área de transferência"
+  },
+  "noteReportPick": {
+    "message": "Guardamos um ficheiro de relatório. Só tem de o anexar."
+  },
+  "wayGithub": {
+    "message": "Abrir issue no GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Público: todos podem ver o relatório e o ficheiro. Requer uma conta GitHub."
+  },
+  "wayEmail": {
+    "message": "Envie um e-mail"
+  },
+  "wayEmailNote": {
+    "message": "Privado. Não precisa de conta."
+  },
+  "cardLangAuto": {
+    "message": "Automático - o idioma do seu navegador"
+  },
+  "aboutBlurb": {
+    "message": "Encontra o idioma que melhor cobre o seu artigo da Wikipédia."
+  },
+  "weightMix": {
+    "message": "$1% extensão / $2% fontes"
+  },
+  "addLanguage": {
+    "message": "Adicionar idioma"
+  },
+  "removeLanguage": {
+    "message": "Remover $1"
+  },
+  "preview": {
+    "message": "Prévia"
+  },
+  "reportSaved": {
+    "message": "Relatório guardado"
+  },
+  "attachMail": {
+    "message": "Arraste-o das Transferências para o e-mail e envie."
+  },
+  "attachIssue": {
+    "message": "Arraste-o das Transferências para o formulário e envie."
+  },
+  "sourceCode": {
+    "message": "Código-fonte"
+  },
+  "madeBy": {
+    "message": "Criado por"
+  },
+  "slogan": {
+    "message": "Dá para viver sem as nossas ferramentas. Só é menos divertido."
   }
 }

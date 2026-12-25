@@ -1,5 +1,8 @@
 import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('.', import.meta.url)).replace(/\\/g, '/').replace(/\/$/, '');
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import puppeteer from 'puppeteer';
 import { mkdirSync } from 'node:fs';
 
@@ -11,7 +14,7 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300']
 });
@@ -55,58 +58,77 @@ const pane = await opt.evaluate(() => {
     label: [...document.querySelectorAll('.rbl')].map(e => e.textContent),
     visible: [...document.querySelectorAll('[data-view]')].filter(s => !s.hidden).map(s => s.dataset.view),
     body: document.getElementById('reportBody')?.textContent || '',
-    buttons: ['reportOpen', 'diagCopy', 'reportDownload'].filter(id => !!document.getElementById(id)),
+    buttons: ['reportEmail', 'reportOpen', 'mailCopy', 'reportDownload'].filter(id => !!document.getElementById(id)),
     order,
-    healthBeforeReport: !!(health && rep) && (health.compareDocumentPosition(rep) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+    reportFirst: !!(health && rep) && (health.compareDocumentPosition(rep) & Node.DOCUMENT_POSITION_PRECEDING) !== 0,
     collapsed: !sec.querySelector('.wgs')?.open,
     payloadVisible: document.getElementById('reportBody').checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true }),
-    hasIcon: !!sec.querySelector('#reportOpen svg'),
+    hasIcon: !!sec.querySelector('.bugico svg'),
     visibleText: sec.innerText.replace(/\s+/g, ' ').trim().length
   };
 });
 ok('the pane is called Support and is the one shown', pane.label.includes('Support') && pane.visible.includes('diag'), pane.visible.join(','));
-ok('last run comes before the report button', pane.healthBeforeReport, pane.order.join(' > '));
+ok('the report box comes before the last run', pane.reportFirst, pane.order.join(' > '));
 ok('the payload is collapsed, not shown as a wall of text', pane.collapsed && !pane.payloadVisible);
-ok('the report button carries a bug icon', pane.hasIcon);
+ok('the report box carries a bug icon', pane.hasIcon);
 ok('the pane reads short', pane.visibleText < 900, `${pane.visibleText} visible chars`);
 ok('the report is still available to read before sending', pane.body.length > 50, `${pane.body.length} chars`);
-ok('the report carries the extension marker', pane.body.includes('wikiweigher-report/1'));
+ok('the report carries the extension marker', pane.body.includes('wikiweigher-report/2'));
 ok('the report contains no full wiki page address', !/https?:\/\/[a-z-]+\.wikipedia\.org\/wiki\//.test(pane.body));
-ok('report, copy and download are all offered', pane.buttons.length === 3, pane.buttons.join(','));
+ok('email, issue, address copy and download are all offered', pane.buttons.length === 4, pane.buttons.join(','));
 
-const opened = await opt.evaluate(() => new Promise(res => {
-  window.open = u => { res(u); return null; };
-  document.getElementById('reportOpen').click();
-  setTimeout(() => res(''), 4000);
-}));
-const u = opened ? new URL(opened) : null;
-ok('report opens a GitHub issue form', !!u && u.hostname === 'github.com' && u.pathname.endsWith('/issues/new'), opened.slice(0, 90));
+const DL = mkdtempSync(join(tmpdir(), 'ww-report-'));
+await (await browser.target().createCDPSession()).send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DL });
+const press = async id => {
+  await opt.evaluate(() => { window.opened = ''; window.open = u => { window.opened = u; return null; }; });
+  await opt.bringToFront();
+  await opt.click('#' + id);
+  await opt.waitForFunction(() => window.opened, { timeout: 8000 }).catch(() => {});
+  const link = await opt.evaluate(() => window.opened);
+  const name = await opt.evaluate(() => document.getElementById('savedName').textContent);
+  const path = join(DL, name);
+  for (let i = 0; i < 40 && !existsSync(path); i++) await new Promise(r => setTimeout(r, 150));
+  const text = existsSync(path) ? readFileSync(path).toString('utf8') : '';
+  rmSync(path, { force: true });
+  return { link, name, text, hint: await opt.evaluate(() => document.getElementById('savedHint').textContent) };
+};
+const issue = await press('reportOpen');
+const u = issue.link ? new URL(issue.link) : null;
+ok('report opens a GitHub issue form', !!u && u.hostname === 'github.com' && u.pathname.endsWith('/issues/new'), issue.link.slice(0, 90));
 ok('the bug template is selected', u?.searchParams.get('template') === 'bug.yml');
-ok('the diagnostics field is prefilled', (u?.searchParams.get('diagnostics') || '').includes('wikiweigher-report/1'));
+ok('version, browser and article are filled in', /1\.\d+\.\d+, .+, .+/.test(u?.searchParams.get('setup') || '') && u?.searchParams.get('article') === 'Mount Everest (en)', issue.link);
 ok('no permission-gated parameter is present', !['labels', 'assignees', 'milestone', 'projects'].some(k => u?.searchParams.has(k)));
-ok('the link is inside the GitHub URL budget', !!opened && opened.length <= 7500, `${opened.length} chars`);
+ok('a zip is saved for the public issue', issue.text.startsWith('PK') && issue.text.includes('summary.txt') && issue.text.includes('log.txt'), issue.name);
+ok('the public zip never names the article or its numbers', issue.text.includes('wikiweigher-report/2') && !/Everest/.test(issue.text) && !/\d+\/\d+, [a-z]+ \d+\/\d+/.test(issue.text));
+const mail = await press('reportEmail');
+ok('email opens addressed to support with the file named', mail.link.startsWith('mailto:support@intactdots.com?') && decodeURIComponent(mail.link).includes(mail.name), mail.name);
+ok('the private zip names the article', mail.text.includes('Article: Mount Everest'));
+ok('both zips carry the recorded run and no page address', [issue, mail].every(z => z.text.includes('langlinks en: ok') && !/wikipedia\.org\/wiki\//.test(z.text)));
+ok('the next step is spelled out for each way', !!issue.hint && !!mail.hint && issue.hint !== mail.hint, issue.hint);
 
 await opt.screenshot({ path: `${SHOTS}/support-pane.png` });
-await opt.evaluate(() => { document.querySelector('.wgs').open = true; });
+await opt.bringToFront();
+await opt.evaluate(() => document.querySelector('.wgs summary').click());
 await new Promise(r => setTimeout(r, 400));
 const opened2 = await opt.evaluate(() => ({
   payload: document.getElementById('reportBody').checkVisibility({ contentVisibilityAuto: true }),
-  actions: ['diagCopy', 'reportDownload', 'diagRefresh'].filter(id => document.getElementById(id).checkVisibility({ contentVisibilityAuto: true }))
+  actions: ['reportDownload', 'diagRefresh'].filter(id => document.getElementById(id).checkVisibility({ contentVisibilityAuto: true }))
 }));
-ok('opening the disclosure reveals the payload and its actions', opened2.payload && opened2.actions.length === 3, opened2.actions.join(','));
+ok('opening the disclosure reveals the payload and its actions', opened2.payload && opened2.actions.length === 2, opened2.actions.join(','));
 await opt.screenshot({ path: `${SHOTS}/support-pane-open.png` });
 
 await opt.evaluate(() => document.querySelector('.rb[data-pane="about"]').click());
 await new Promise(r => setTimeout(r, 900));
 const about = await opt.evaluate(() => ({
+  current: chrome.runtime.getManifest().version,
   version: document.getElementById('ab-version').textContent,
   log: document.getElementById('ab-changelog').textContent.trim(),
-  rateHidden: !!document.getElementById('ab-rate').closest('.vr').hidden
+  rateHidden: !!document.getElementById('ab-rate').hidden
 }));
-ok('About shows the current version', about.version === 'v1.0.0', about.version);
-ok('what is new opens on the first release', /^1\.0\.0[\s\S]*First release/.test(about.log), about.log.split('\n').slice(0, 2).join(' / '));
+ok('About shows the current version', about.version === about.current, about.version);
+ok('what is new opens on the current release', about.log.startsWith(about.current + '\n') && about.log.includes('First release'), about.log.split('\n').slice(0, 2).join(' / '));
 ok('changelog entries are one-liners', about.log.split('\n').filter(l => l.trim().startsWith('-')).every(l => l.length < 120), 'longest ' + Math.max(...about.log.split('\n').map(l => l.length)));
-ok('the rate link stays hidden while unlisted', about.rateHidden);
+ok('the rate link shows now that the store listing is live', !about.rateHidden);
 await opt.screenshot({ path: `${SHOTS}/about-pane.png` });
 ok('no page errors on the options page', opt.errors.length === 0, opt.errors.join(' ; '));
 

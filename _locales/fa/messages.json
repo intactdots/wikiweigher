@@ -33,25 +33,16 @@
     "message": "دارای بیشترین منبع"
   },
   "completeness": {
-    "message": "میزان دقت"
-  },
-  "depthEssential": {
-    "message": "پایه"
-  },
-  "depthStandard": {
-    "message": "استاندارد"
-  },
-  "depthThorough": {
-    "message": "کامل"
+    "message": "زبان‌های مورد سنجش"
   },
   "fineWeight": {
-    "message": "وزن دقیق"
+    "message": "ترکیب دقیق"
   },
   "axisSources": {
     "message": "منابع"
   },
   "axisDepth": {
-    "message": "حجم"
+    "message": "طول"
   },
   "theme": {
     "message": "پوسته"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "نمایش در مقاله‌های ویکی‌پدیا"
   },
-  "allSettings": {
-    "message": "همه تنظیمات"
+  "menuSettings": {
+    "message": "تنظیمات"
+  },
+  "menuTutorial": {
+    "message": "آموزش"
+  },
+  "mailByHand": {
+    "message": "برنامهٔ ایمیل ندارید؟ پرونده را به این نشانی بفرستید:"
   },
   "reportBug": {
     "message": "گزارش خطا"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "امتیاز دادن"
   },
-  "sourceAndIssues": {
-    "message": "کد و مشکلات"
-  },
   "whatsNew": {
     "message": "تازه‌ها"
   },
   "whatGetsSent": {
-    "message": "چه چیزی ارسال می‌شود"
+    "message": "دیدن محتوای پرونده"
+  },
+  "cmdOpenPopup": {
+    "message": "باز کردن پنل Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "روشن یا خاموش کردن Wikiweigher"
+  },
+  "weightAria": {
+    "message": "طول در برابر منابع"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher چگونه بهترین زبان را انتخاب می‌کند."
+  },
+  "ssDisplay": {
+    "message": "پوسته، رنگ تأکید و زبان کارت."
+  },
+  "ssReading": {
+    "message": "زبان‌هایی که می‌خوانید و جایی که کارت نمایش داده می‌شود."
+  },
+  "ssSupport": {
+    "message": "آنچه در آخرین اجرا رخ داد و روش گزارش مشکل."
+  },
+  "ssAbout": {
+    "message": "نسخه، پیوندها و تازه‌ها."
+  },
+  "noteCompleteness": {
+    "message": "تعداد نسخه‌های زبانی که دقیق شمرده می‌شوند. تعداد بیشتر زمان بیشتری می‌برد."
+  },
+  "noteCardLanguage": {
+    "message": "زبان نوشته‌های خود کارت."
+  },
+  "noteLanguagesYouRead": {
+    "message": "اگر بهترین نسخه به زبان دیگری باشد، کارت ترجمهٔ آن را پیشنهاد می‌کند."
+  },
+  "noteDrag": {
+    "message": "برای جابه‌جایی، سربرگ کارت را بکشید - جای آن به خاطر سپرده می‌شود."
+  },
+  "noteReportPrivacy": {
+    "message": "بدون نشانی صفحه‌ها و سابقهٔ خواندن. پروندهٔ مخصوص GitHub نام مقاله را هم ندارد."
+  },
+  "noteSettingsData": {
+    "message": "هنگام ورودی، هر مقدار پیش از اعمال بررسی می‌شود."
+  },
+  "confirmReset": {
+    "message": "همه تنظیمات Wikiweigher به پیش‌فرض بازنشانی شود؟"
+  },
+  "msgExported": {
+    "message": "خروجی گرفته شد"
+  },
+  "msgImported": {
+    "message": "وارد شد"
+  },
+  "msgReset": {
+    "message": "به پیش‌فرض بازنشانی شد"
+  },
+  "msgBadFile": {
+    "message": "فایل تنظیمات معتبر نیست"
+  },
+  "msgNoClipboard": {
+    "message": "دسترسی به کلیپ‌بورد ممکن نشد"
+  },
+  "noteReportPick": {
+    "message": "ما یک پروندهٔ گزارش ذخیره می‌کنیم. شما آن را پیوست می‌کنید."
+  },
+  "wayGithub": {
+    "message": "ثبت مشکل در GitHub"
+  },
+  "wayGithubNote": {
+    "message": "عمومی: همه می‌توانند گزارش و پرونده را ببینند. به حساب GitHub نیاز دارد."
+  },
+  "wayEmail": {
+    "message": "به ما ایمیل بزنید"
+  },
+  "wayEmailNote": {
+    "message": "خصوصی. نیازی به حساب نیست."
+  },
+  "cardLangAuto": {
+    "message": "خودکار - زبان مرورگر شما"
+  },
+  "aboutBlurb": {
+    "message": "زبانی را پیدا می‌کند که مقالهٔ ویکی‌پدیای شما را بهتر از همه پوشش می‌دهد."
+  },
+  "weightMix": {
+    "message": "$1% طول / $2% منابع"
+  },
+  "addLanguage": {
+    "message": "افزودن زبان"
+  },
+  "removeLanguage": {
+    "message": "حذف $1"
+  },
+  "preview": {
+    "message": "پیش‌نمایش"
+  },
+  "reportSaved": {
+    "message": "گزارش ذخیره شد"
+  },
+  "attachMail": {
+    "message": "آن را از پوشهٔ بارگیری‌ها به ایمیل بکشید و بفرستید."
+  },
+  "attachIssue": {
+    "message": "آن را از پوشهٔ بارگیری‌ها به فرم بکشید و ارسال کنید."
+  },
+  "sourceCode": {
+    "message": "کد منبع"
+  },
+  "madeBy": {
+    "message": "ساختهٔ"
+  },
+  "slogan": {
+    "message": "زندگی بدون ابزارهای ما هم می‌گذرد، فقط کمتر خوش می‌گذرد."
   }
 }

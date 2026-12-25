@@ -33,25 +33,16 @@
     "message": "الأفضل توثيقا"
   },
   "completeness": {
-    "message": "مدى الشمول"
-  },
-  "depthEssential": {
-    "message": "أساسي"
-  },
-  "depthStandard": {
-    "message": "قياسي"
-  },
-  "depthThorough": {
-    "message": "شامل"
+    "message": "اللغات المطلوب قياسها"
   },
   "fineWeight": {
-    "message": "وزن دقيق"
+    "message": "النسبة الدقيقة"
   },
   "axisSources": {
     "message": "المصادر"
   },
   "axisDepth": {
-    "message": "العمق"
+    "message": "الطول"
   },
   "theme": {
     "message": "المظهر"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "إظهار في مقالات ويكيبيديا"
   },
-  "allSettings": {
-    "message": "كل الإعدادات"
+  "menuSettings": {
+    "message": "الإعدادات"
+  },
+  "menuTutorial": {
+    "message": "الدليل"
+  },
+  "mailByHand": {
+    "message": "لا يوجد تطبيق بريد؟ أرسل الملف إلى:"
   },
   "reportBug": {
     "message": "الإبلاغ عن خطأ"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "قيّم"
   },
-  "sourceAndIssues": {
-    "message": "الشيفرة والمشكلات"
-  },
   "whatsNew": {
     "message": "ما الجديد"
   },
   "whatGetsSent": {
-    "message": "ما الذي يرسل"
+    "message": "عرض محتوى الملف"
+  },
+  "cmdOpenPopup": {
+    "message": "فتح لوحة Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "تشغيل Wikiweigher أو إيقافه"
+  },
+  "weightAria": {
+    "message": "الطول مقابل المصادر"
+  },
+  "ssRanking": {
+    "message": "كيف يحدد Wikiweigher أفضل لغة."
+  },
+  "ssDisplay": {
+    "message": "المظهر ولون التمييز ولغة البطاقة."
+  },
+  "ssReading": {
+    "message": "اللغات التي تقرأها، وأين تظهر البطاقة."
+  },
+  "ssSupport": {
+    "message": "ما حدث في آخر تشغيل، وكيفية الإبلاغ عن مشكلة."
+  },
+  "ssAbout": {
+    "message": "الإصدار والروابط وما الجديد."
+  },
+  "noteCompleteness": {
+    "message": "عدد النسخ اللغوية التي تُحسب بدقة. كلما زاد العدد طال الوقت."
+  },
+  "noteCardLanguage": {
+    "message": "لغة النصوص في البطاقة نفسها."
+  },
+  "noteLanguagesYouRead": {
+    "message": "إذا كانت أفضل نسخة بلغة أخرى، تعرض البطاقة ترجمتها."
+  },
+  "noteDrag": {
+    "message": "اسحب البطاقة من رأسها لنقلها - ستتذكر أين تركتها."
+  },
+  "noteReportPrivacy": {
+    "message": "لا عناوين صفحات ولا سجل قراءة. والملف المخصص لـ GitHub لا يتضمن اسم المقالة أيضًا."
+  },
+  "noteSettingsData": {
+    "message": "يتحقق الاستيراد من كل قيمة قبل تطبيقها."
+  },
+  "confirmReset": {
+    "message": "هل تريد إعادة كل إعدادات Wikiweigher إلى الوضع الافتراضي؟"
+  },
+  "msgExported": {
+    "message": "تم التصدير"
+  },
+  "msgImported": {
+    "message": "تم الاستيراد"
+  },
+  "msgReset": {
+    "message": "تمت إعادة الضبط"
+  },
+  "msgBadFile": {
+    "message": "ملف إعدادات غير صالح"
+  },
+  "msgNoClipboard": {
+    "message": "تعذر الوصول إلى الحافظة"
+  },
+  "noteReportPick": {
+    "message": "نحفظ ملف تقرير، وأنت ترفقه."
+  },
+  "wayGithub": {
+    "message": "فتح مشكلة على GitHub"
+  },
+  "wayGithubNote": {
+    "message": "عام: يمكن للجميع رؤية التقرير والملف. يتطلب حساب GitHub."
+  },
+  "wayEmail": {
+    "message": "راسلنا بالبريد"
+  },
+  "wayEmailNote": {
+    "message": "خاص. لا حاجة إلى حساب."
+  },
+  "cardLangAuto": {
+    "message": "تلقائي - لغة متصفحك"
+  },
+  "aboutBlurb": {
+    "message": "يجد اللغة التي تغطي مقالتك في ويكيبيديا على أفضل وجه."
+  },
+  "weightMix": {
+    "message": "$1% الطول / $2% المصادر"
+  },
+  "addLanguage": {
+    "message": "إضافة لغة"
+  },
+  "removeLanguage": {
+    "message": "إزالة: $1"
+  },
+  "preview": {
+    "message": "معاينة"
+  },
+  "reportSaved": {
+    "message": "تم حفظ التقرير"
+  },
+  "attachMail": {
+    "message": "اسحبه من مجلد التنزيلات إلى الرسالة ثم أرسلها."
+  },
+  "attachIssue": {
+    "message": "اسحبه من مجلد التنزيلات إلى النموذج ثم أرسله."
+  },
+  "sourceCode": {
+    "message": "الشيفرة المصدرية"
+  },
+  "madeBy": {
+    "message": "من تطوير"
+  },
+  "slogan": {
+    "message": "الحياة ممكنة بدون أدواتنا، لكنها أقل متعة."
   }
 }

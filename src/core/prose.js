@@ -1,16 +1,20 @@
 const DROP = 'ol.references, .reflist, .references, .refbegin, .infobox, table, .navbox, .sidebar, .thumb, figure, figcaption, .hatnote, .mw-editsection, sup.reference, style, .noprint, .metadata, .mw-empty-elt, .gallery, .quotebox';
 
-export function extractProse(doc) {
-  const root = doc.querySelector('.mw-parser-output') || doc.body;
-  if (!root) return '';
+function paragraphs(root, drop) {
   const clone = root.cloneNode(true);
-  clone.querySelectorAll(DROP).forEach(n => n.remove());
+  clone.querySelectorAll(drop).forEach(n => n.remove());
   const out = [];
   clone.querySelectorAll('p').forEach(p => {
     const t = p.textContent.replace(/\s+/g, ' ').trim();
     if (t) out.push(t);
   });
   return out.join(' ');
+}
+
+export function extractProse(doc) {
+  const root = doc.querySelector('.mw-parser-output') || doc.body;
+  if (!root) return '';
+  return paragraphs(root, DROP) || paragraphs(root, DROP.replace(' table,', ''));
 }
 
 export function countRefs(doc) {

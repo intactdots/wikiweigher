@@ -27,7 +27,7 @@ function codes(value, max) {
   const out = [];
   for (const raw of value) {
     if (typeof raw !== 'string') continue;
-    const code = raw.trim().toLowerCase().split('-')[0];
+    const code = raw.trim().toLowerCase().split('-')[0].replace(/^no$/, 'nb');
     if (CODE.test(code) && !out.includes(code)) out.push(code);
   }
   return out.slice(0, max);
@@ -38,7 +38,9 @@ function point(value) {
   const top = Number(value.top);
   const left = Number(value.left);
   if (!Number.isFinite(top) || !Number.isFinite(left)) return null;
-  return { top: Math.max(0, top), left: Math.max(0, left) };
+  const out = { top: Math.max(0, top), left: Math.max(0, left) };
+  if (Number(value.w) > 0) out.w = Number(value.w);
+  return out;
 }
 
 function coerce(def, value) {

@@ -33,25 +33,16 @@
     "message": "En iyi kaynaklı"
   },
   "completeness": {
-    "message": "Kapsamlılık"
-  },
-  "depthEssential": {
-    "message": "Temel"
-  },
-  "depthStandard": {
-    "message": "Standart"
-  },
-  "depthThorough": {
-    "message": "Ayrıntılı"
+    "message": "Ölçülecek diller"
   },
   "fineWeight": {
-    "message": "İnce ağırlık"
+    "message": "Tam oran"
   },
   "axisSources": {
     "message": "Kaynaklar"
   },
   "axisDepth": {
-    "message": "Derinlik"
+    "message": "Uzunluk"
   },
   "theme": {
     "message": "Tema"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Wikipedia makalelerinde göster"
   },
-  "allSettings": {
-    "message": "Tüm ayarlar"
+  "menuSettings": {
+    "message": "Ayarlar"
+  },
+  "menuTutorial": {
+    "message": "Eğitim"
+  },
+  "mailByHand": {
+    "message": "E-posta uygulaman yok mu? Dosyayı şu adrese gönder:"
   },
   "reportBug": {
     "message": "Hata bildir"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Değerlendir"
   },
-  "sourceAndIssues": {
-    "message": "Kaynak kodu ve sorunlar"
-  },
   "whatsNew": {
     "message": "Yenilikler"
   },
   "whatGetsSent": {
-    "message": "Ne gönderiliyor"
+    "message": "Dosyada ne olduğunu gör"
+  },
+  "cmdOpenPopup": {
+    "message": "Wikiweigher panelini aç"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher’ı aç veya kapat"
+  },
+  "weightAria": {
+    "message": "Uzunluk ve kaynak dengesi"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher en iyi dili nasıl belirliyor."
+  },
+  "ssDisplay": {
+    "message": "Tema, vurgu rengi ve kartın dili."
+  },
+  "ssReading": {
+    "message": "Okuduğun diller ve kartın göründüğü yerler."
+  },
+  "ssSupport": {
+    "message": "Son çalışmada ne olduğu ve sorun nasıl bildirilir."
+  },
+  "ssAbout": {
+    "message": "Sürüm, bağlantılar ve yenilikler."
+  },
+  "noteCompleteness": {
+    "message": "Kaç dil sürümünün tam olarak sayılacağı. Fazlası daha uzun sürer."
+  },
+  "noteCardLanguage": {
+    "message": "Kartın kendi etiketlerinin dili."
+  },
+  "noteLanguagesYouRead": {
+    "message": "En iyi sürüm başka bir dildeyse kart çeviri önerir."
+  },
+  "noteDrag": {
+    "message": "Kartı taşımak için başlığından sürükle - bıraktığın yeri hatırlar."
+  },
+  "noteReportPrivacy": {
+    "message": "Sayfa adresi ve okuma geçmişi yok. GitHub dosyasında madde adı da yer almaz."
+  },
+  "noteSettingsData": {
+    "message": "İçe aktarma, her değeri uygulamadan önce denetler."
+  },
+  "confirmReset": {
+    "message": "Tüm Wikiweigher ayarları varsayılanlara döndürülsün mü?"
+  },
+  "msgExported": {
+    "message": "Dışa aktarıldı"
+  },
+  "msgImported": {
+    "message": "İçe aktarıldı"
+  },
+  "msgReset": {
+    "message": "Varsayılanlara dönüldü"
+  },
+  "msgBadFile": {
+    "message": "Geçerli bir ayar dosyası değil"
+  },
+  "msgNoClipboard": {
+    "message": "Panoya erişilemedi"
+  },
+  "noteReportPick": {
+    "message": "Bir rapor dosyası kaydederiz. Sen eklersin."
+  },
+  "wayGithub": {
+    "message": "GitHub’da sorun aç"
+  },
+  "wayGithubNote": {
+    "message": "Herkese açık: raporu ve dosyayı herkes görebilir. GitHub hesabı gerekir."
+  },
+  "wayEmail": {
+    "message": "Bize e-posta gönder"
+  },
+  "wayEmailNote": {
+    "message": "Gizli. Hesap gerekmez."
+  },
+  "cardLangAuto": {
+    "message": "Otomatik - tarayıcının dili"
+  },
+  "aboutBlurb": {
+    "message": "Vikipedi maddeni en iyi kapsayan dili bulur."
+  },
+  "weightMix": {
+    "message": "$1% uzunluk / $2% kaynak"
+  },
+  "addLanguage": {
+    "message": "Dil ekle"
+  },
+  "removeLanguage": {
+    "message": "Kaldır: $1"
+  },
+  "preview": {
+    "message": "Önizleme"
+  },
+  "reportSaved": {
+    "message": "Rapor kaydedildi"
+  },
+  "attachMail": {
+    "message": "İndirilenler klasöründen e-postaya sürükle ve gönder."
+  },
+  "attachIssue": {
+    "message": "İndirilenler klasöründen forma sürükle ve gönder."
+  },
+  "sourceCode": {
+    "message": "Kaynak kodu"
+  },
+  "madeBy": {
+    "message": "Geliştiren:"
+  },
+  "slogan": {
+    "message": "Hayat araçlarımız olmadan da sürer. Sadece daha az eğlenceli olur."
   }
 }

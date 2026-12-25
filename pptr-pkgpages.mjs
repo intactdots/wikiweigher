@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer';
 const EXT = process.env.EXT || ROOT;
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check']
 });
 

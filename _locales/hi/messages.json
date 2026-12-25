@@ -33,25 +33,16 @@
     "message": "सबसे अधिक स्रोत"
   },
   "completeness": {
-    "message": "विश्लेषण की गहराई"
-  },
-  "depthEssential": {
-    "message": "आवश्यक"
-  },
-  "depthStandard": {
-    "message": "मानक"
-  },
-  "depthThorough": {
-    "message": "विस्तृत"
+    "message": "मापी जाने वाली भाषाएँ"
   },
   "fineWeight": {
-    "message": "सूक्ष्म भार"
+    "message": "सटीक अनुपात"
   },
   "axisSources": {
     "message": "स्रोत"
   },
   "axisDepth": {
-    "message": "गहराई"
+    "message": "लंबाई"
   },
   "theme": {
     "message": "थीम"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "विकिपीडिया लेखों पर दिखाएँ"
   },
-  "allSettings": {
-    "message": "सभी सेटिंग्स"
+  "menuSettings": {
+    "message": "सेटिंग्स"
+  },
+  "menuTutorial": {
+    "message": "ट्यूटोरियल"
+  },
+  "mailByHand": {
+    "message": "मेल ऐप नहीं है? फ़ाइल यहाँ भेजें:"
   },
   "reportBug": {
     "message": "त्रुटि बताएँ"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "रेट करें"
   },
-  "sourceAndIssues": {
-    "message": "स्रोत और मुद्दे"
-  },
   "whatsNew": {
     "message": "नया क्या है"
   },
   "whatGetsSent": {
-    "message": "क्या भेजा जाता है"
+    "message": "देखें कि फ़ाइल में क्या है"
+  },
+  "cmdOpenPopup": {
+    "message": "Wikiweigher पैनल खोलें"
+  },
+  "cmdToggle": {
+    "message": "Wikiweigher चालू या बंद करें"
+  },
+  "weightAria": {
+    "message": "लंबाई बनाम स्रोत"
+  },
+  "ssRanking": {
+    "message": "Wikiweigher सबसे अच्छी भाषा कैसे तय करता है।"
+  },
+  "ssDisplay": {
+    "message": "थीम, उभार रंग और कार्ड की भाषा।"
+  },
+  "ssReading": {
+    "message": "आप जो भाषाएँ पढ़ते हैं और कार्ड कहाँ दिखे।"
+  },
+  "ssSupport": {
+    "message": "पिछले विश्लेषण में क्या हुआ और समस्या कैसे बताएँ।"
+  },
+  "ssAbout": {
+    "message": "संस्करण, लिंक और नया क्या है।"
+  },
+  "noteCompleteness": {
+    "message": "कितने भाषा संस्करणों की सटीक गिनती हो। ज़्यादा में अधिक समय लगता है।"
+  },
+  "noteCardLanguage": {
+    "message": "कार्ड के अपने लेबल की भाषा।"
+  },
+  "noteLanguagesYouRead": {
+    "message": "अगर सबसे अच्छा संस्करण किसी और भाषा में है, तो कार्ड अनुवाद का विकल्प देता है।"
+  },
+  "noteDrag": {
+    "message": "कार्ड को हेडर से खींचकर हिलाएँ - उसे याद रहता है कि आपने उसे कहाँ छोड़ा था।"
+  },
+  "noteReportPrivacy": {
+    "message": "पेज के पते या पढ़ने का इतिहास नहीं। GitHub वाली फ़ाइल में लेख का नाम भी नहीं होता।"
+  },
+  "noteSettingsData": {
+    "message": "आयात हर मान को लागू करने से पहले जाँचता है।"
+  },
+  "confirmReset": {
+    "message": "क्या Wikiweigher की सभी सेटिंग्स डिफ़ॉल्ट पर लौटाएँ?"
+  },
+  "msgExported": {
+    "message": "निर्यात हो गया"
+  },
+  "msgImported": {
+    "message": "आयात हो गया"
+  },
+  "msgReset": {
+    "message": "डिफ़ॉल्ट पर लौटा दिया गया"
+  },
+  "msgBadFile": {
+    "message": "यह मान्य सेटिंग्स फ़ाइल नहीं है"
+  },
+  "msgNoClipboard": {
+    "message": "क्लिपबोर्ड तक पहुँच नहीं हो सकी"
+  },
+  "noteReportPick": {
+    "message": "हम एक रिपोर्ट फ़ाइल सहेजते हैं। आप उसे अटैच करते हैं।"
+  },
+  "wayGithub": {
+    "message": "GitHub issue खोलें"
+  },
+  "wayGithubNote": {
+    "message": "सार्वजनिक: रिपोर्ट और फ़ाइल सभी देख सकते हैं। GitHub खाता चाहिए।"
+  },
+  "wayEmail": {
+    "message": "हमें ईमेल करें"
+  },
+  "wayEmailNote": {
+    "message": "निजी। खाते की ज़रूरत नहीं।"
+  },
+  "cardLangAuto": {
+    "message": "स्वचालित - आपके ब्राउज़र की भाषा"
+  },
+  "aboutBlurb": {
+    "message": "वह भाषा ढूँढता है जिसमें आपका विकिपीडिया लेख सबसे अच्छा है।"
+  },
+  "weightMix": {
+    "message": "$1% लंबाई / $2% स्रोत"
+  },
+  "addLanguage": {
+    "message": "भाषा जोड़ें"
+  },
+  "removeLanguage": {
+    "message": "$1 हटाएँ"
+  },
+  "preview": {
+    "message": "पूर्वावलोकन"
+  },
+  "reportSaved": {
+    "message": "रिपोर्ट सहेजी गई"
+  },
+  "attachMail": {
+    "message": "इसे डाउनलोड फ़ोल्डर से ईमेल में खींचें, फिर भेजें।"
+  },
+  "attachIssue": {
+    "message": "इसे डाउनलोड फ़ोल्डर से फ़ॉर्म में खींचें, फिर सबमिट करें।"
+  },
+  "sourceCode": {
+    "message": "स्रोत कोड"
+  },
+  "madeBy": {
+    "message": "निर्माता:"
+  },
+  "slogan": {
+    "message": "हमारे टूल के बिना भी ज़िंदगी चलती है। बस मज़ा थोड़ा कम आता है।"
   }
 }

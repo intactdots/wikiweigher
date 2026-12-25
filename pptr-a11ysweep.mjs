@@ -11,12 +11,12 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300']
 });
 
-const welcomeSeen = browser.waitForTarget(t => t.url().includes('/src/welcome/welcome.html'), { timeout: 20000 })
+const welcomeSeen = browser.waitForTarget(t => t.url().includes('/src/welcome/welcome.html'), { timeout: 120000 })
   .then(t => t.url()).catch(() => '');
 
 const extPage = await browser.newPage();
@@ -34,65 +34,27 @@ wel.errors = [];
 wel.on('pageerror', e => wel.errors.push(String(e.message || e).slice(0, 200)));
 await wel.setViewport({ width: 900, height: 1000 });
 await wel.goto(`chrome-extension://${info.id}/src/welcome/welcome.html`, { waitUntil: 'domcontentloaded' });
-await new Promise(r => setTimeout(r, 700));
-const welState = await wel.evaluate(() => {
-  const steps = [...document.querySelectorAll('.step')];
-  const dots = [...document.querySelectorAll('.dot')];
-  return {
-    ver: document.getElementById('ver').textContent,
-    steps: steps.length,
-    dots: dots.length,
-    visible: steps.filter(s => !s.hidden).length,
-    first: steps.findIndex(s => !s.hidden),
-    selected: dots.findIndex(d => d.getAttribute('aria-selected') === 'true'),
-    prevHidden: document.getElementById('prev').hidden,
-    blank: [...document.querySelectorAll('h1, h2, .btn, .arrow')].filter(e => !e.textContent.trim()).length
-  };
-});
-ok('welcome page renders its version and steps', /^v\d/.test(welState.ver) && welState.steps >= 3,
-  `${welState.ver} steps=${welState.steps}`);
-ok('one step at a time, matching the dots',
-  welState.visible === 1 && welState.dots === welState.steps && welState.blank === 0,
-  `visible=${welState.visible} dots=${welState.dots} blank=${welState.blank}`);
-ok('the tour opens on the first step with no way back',
-  welState.first === 0 && welState.selected === 0 && welState.prevHidden === true,
-  `first=${welState.first} selected=${welState.selected} back-hidden=${welState.prevHidden}`);
-
-await wel.click('#next');
-await new Promise(r => setTimeout(r, 400));
-const fwd = await wel.evaluate(() => {
-  const steps = [...document.querySelectorAll('.step')];
-  return { at: steps.findIndex(s => !s.hidden), visible: steps.filter(s => !s.hidden).length,
-    selected: [...document.querySelectorAll('.dot')].findIndex(d => d.getAttribute('aria-selected') === 'true'),
-    backShown: !document.getElementById('prev').hidden };
-});
-ok('Next advances one step and reveals Back',
-  fwd.at === 1 && fwd.visible === 1 && fwd.selected === 1 && fwd.backShown,
-  `at=${fwd.at} selected=${fwd.selected} back=${fwd.backShown}`);
-
+await wel.bringToFront();
+await wel.waitForFunction(() => getComputedStyle(document.getElementById('keys')).visibility === 'visible' && !!document.getElementById('play').onclick, { timeout: 15000, polling: 100 });
+const tap = async id => { const [x, y] = await wel.evaluate(id => { const r = document.getElementById(id).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, id); await wel.mouse.click(x, y); };
+const seen = id => wel.evaluate(id => { const c = getComputedStyle(document.getElementById(id)); return c.visibility === 'visible' && Number(c.opacity) > 0.5; }, id);
+const count = () => wel.evaluate(() => document.getElementById('count').textContent);
+ok('the tutorial waits for Play or Skip', await seen('play') && await seen('pass') && await count() === '');
+await tap('play');
+await wel.waitForFunction(() => document.getElementById('count').textContent === '1 of 6', { timeout: 30000, polling: 100 });
+ok('Play starts the first step by itself', true);
+await tap('hold');
+await tap('go');
+ok('Next moves one step', await count() === '2 of 6', await count());
 await wel.keyboard.press('ArrowLeft');
-await new Promise(r => setTimeout(r, 400));
-const backAt = await wel.evaluate(() => [...document.querySelectorAll('.step')].findIndex(s => !s.hidden));
-ok('the left arrow key goes back', backAt === 0, `at=${backAt}`);
-
-await wel.keyboard.press('End');
-await new Promise(r => setTimeout(r, 400));
-const endState = await wel.evaluate(() => ({
-  at: [...document.querySelectorAll('.step')].findIndex(s => !s.hidden),
-  total: document.querySelectorAll('.step').length,
-  nextHidden: document.getElementById('next').hidden
-}));
-ok('the last step hides Next', endState.at === endState.total - 1 && endState.nextHidden,
-  `at=${endState.at}/${endState.total - 1} next-hidden=${endState.nextHidden}`);
-
-await wel.evaluate(() => document.querySelector('.dot').click());
-await new Promise(r => setTimeout(r, 400));
-const dotAt = await wel.evaluate(() => [...document.querySelectorAll('.step')].findIndex(s => !s.hidden));
-ok('a dot jumps straight to its step', dotAt === 0, `at=${dotAt}`);
-
+ok('the left arrow key goes back', await count() === '1 of 6', await count());
+for (let i = 0; i < 6; i++) await wel.keyboard.press('ArrowRight');
+ok('the last step offers Close and hides Next', await seen('done') && !await seen('go'));
 ok('no welcome page errors', wel.errors.length === 0, wel.errors.join(' ; '));
 await wel.screenshot({ path: `${SHOTS}/welcome.png` });
-await wel.close();
+const shut = new Promise(res => wel.once('close', () => res(true)));
+await tap('done');
+ok('Close shuts the tab', await Promise.race([shut, new Promise(r => setTimeout(() => r(false), 6000))]));
 
 const opt = await browser.newPage();
 opt.errors = [];
@@ -146,7 +108,7 @@ ok('no popup errors', pop.errors.length === 0, pop.errors.join(' ; '));
 await pop.close();
 
 const de = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 120000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--lang=de-DE', '--window-size=1200,900']
 });

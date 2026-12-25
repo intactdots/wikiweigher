@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "__MSG_extDesc__",
   "default_locale": "en",
   "icons": {
@@ -44,7 +44,8 @@
   "content_scripts": [
     {
       "matches": [
-        "*://*.wikipedia.org/wiki/*"
+        "*://*.wikipedia.org/wiki/*",
+        "*://zh.wikipedia.org/zh*/*"
       ],
       "js": [
         "dist/content.js"

@@ -60,3 +60,8 @@ test('the loading/estimated phase respects the same cap for a consistent row cou
   const model = buildModel({ ...state, state: 'estimated' });
   assert.equal(model.ranked.length, 6);
 });
+
+test('the words shown are the corrected ones that the ranking uses', () => {
+  const m = buildModel({ state: 'ready', current: 'en', settings: { weight: 0.5, analyze: 12 }, langs: [{ lang: 'en' }, { lang: 'vi' }], sizes: {}, exact: { en: { words: 1000, refs: 5 }, vi: { words: 1440, refs: 5 } } });
+  assert.deepEqual(m.ranked.map(r => r.words), [1000, 1000]);
+});

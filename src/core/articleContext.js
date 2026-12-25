@@ -1,7 +1,13 @@
+const HOSTS = { no: 'nb', als: 'gsw', 'bat-smg': 'sgs', 'fiu-vro': 'vro', 'roa-rup': 'rup', 'zh-classical': 'lzh', 'zh-min-nan': 'nan', 'zh-yue': 'yue' };
+
+export function hostOf(lang) {
+  return (Object.keys(HOSTS).find(h => HOSTS[h] === lang) || lang) + '.wikipedia.org';
+}
+
 export function currentLang(loc) {
   const label = (loc.hostname || '').split('.')[0];
   if (!label || label === 'www' || label === 'wikipedia') return null;
-  return label;
+  return HOSTS[label] || label;
 }
 
 export function currentTitle(loc, doc) {
@@ -10,7 +16,7 @@ export function currentTitle(loc, doc) {
   try {
     if (canon) path = new URL(canon, loc.origin).pathname;
   } catch {}
-  const m = path.match(/\/wiki\/(.+)$/);
+  const m = path.match(/^\/(?:wiki|zh(?:-[a-z]+)?)\/(.+)$/);
   if (!m) return null;
   return decodeURIComponent(m[1]).replace(/_/g, ' ');
 }

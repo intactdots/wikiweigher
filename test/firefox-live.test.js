@@ -33,11 +33,11 @@ test('the firefox port ranks a live article in firefox', { skip: ready ? false :
         .filter(n => n.children.length === 0)
         .map(n => n.textContent.trim())
         .join(' | ');
-      return /\d+k\s*[·.]\s*\d+/.test(text) ? text : false;
+      return /\d+k words\s*[·.]\s*\d+/.test(text) ? text : false;
     }, { timeout: 180000, polling: 1000 }).then(h => h.jsonValue());
 
-    assert.match(rows, /fran\u00e7ais/, 'the french row should be measured');
-    assert.match(rows, /\d+k\s*[·.]\s*\d+/, 'rows should carry word and reference counts');
+    assert.match(rows, /French/, 'the french row should be measured');
+    assert.match(rows, /\d+k words\s*[·.]\s*\d+/, 'rows should carry word and reference counts');
     assert.deepEqual(errors, [], 'the content script threw');
   } finally {
     await browser.close().catch(() => {});

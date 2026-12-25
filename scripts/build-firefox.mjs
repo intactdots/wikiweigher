@@ -99,7 +99,7 @@ if (process.argv.includes('--source')) {
   const entries = [
     ...['src', '_locales', 'icons'].flatMap(d => walk(join(root, d))),
     'scripts/build-firefox.mjs', 'scripts/collect.mjs',
-    'manifest.json', 'package.json', 'package-lock.json', 'LICENSE', 'store/REVIEWERS.md'
+    'manifest.json', 'package.json', 'package-lock.json', 'LICENSE', 'CHANGELOG.md', 'store/REVIEWERS.md'
   ];
   const srcZip = join(root, '.package', `wikiweigher-source-${manifest.version}.zip`);
   const pySrc = [

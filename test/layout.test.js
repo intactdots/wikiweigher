@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getLayout, setLayout, clampToViewport, LAYOUT_DEFAULTS, LAYOUT_KEY } from '../src/settings/layout.js';
+import { getLayout, setLayout, placeIn, LAYOUT_DEFAULTS, LAYOUT_KEY } from '../src/settings/layout.js';
 import { getSettings, setSettings } from '../src/settings/settings.js';
 
 function memStore() {
@@ -39,10 +39,25 @@ test('negative coordinates are pulled back on screen', async () => {
   assert.deepEqual((await getLayout(store)).position, { top: 0, left: 0 });
 });
 
-test('clampToViewport keeps the card reachable on a small window', () => {
-  assert.deepEqual(clampToViewport({ top: 5000, left: 5000 }, 800, 600), { top: 540, left: 740 });
-  assert.deepEqual(clampToViewport({ top: 10, left: 10 }, 800, 600), { top: 10, left: 10 });
-  assert.equal(clampToViewport(null, 800, 600), null);
+const card = { width: 306, height: 400 };
+
+test('the whole card stays inside a small window', () => {
+  assert.deepEqual(placeIn({ top: 5000, left: 5000 }, { width: 800, height: 600 }, card), { top: 192, left: 486 });
+  assert.deepEqual(placeIn({ top: 10, left: 10 }, { width: 800, height: 600 }, card), { top: 10, left: 10 });
+  assert.deepEqual(placeIn({ top: 10, left: 10 }, { width: 300, height: 300 }, card), { top: 8, left: 8 });
+});
+
+test('a card on the right keeps its distance to the right edge when the page width changes', () => {
+  const pos = { top: 90, left: 900, w: 1300 };
+  assert.equal(placeIn(pos, { width: 1000, height: 900 }, card).left, 600);
+  assert.equal(placeIn(pos, { width: 1600, height: 900 }, card).left, 1200);
+  assert.equal(placeIn({ ...pos, left: 40 }, { width: 1600, height: 900 }, card).left, 40);
+});
+
+test('the page width a position was saved at survives storage', async () => {
+  const store = memStore();
+  await setLayout({ position: { top: 1, left: 2, w: 1300 } }, store);
+  assert.deepEqual((await getLayout(store)).position, { top: 1, left: 2, w: 1300 });
 });
 
 test('a layout write and a settings write in the same tick both survive', async () => {

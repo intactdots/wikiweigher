@@ -7,7 +7,7 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300']
 });
@@ -46,21 +46,30 @@ const toggled = await cmdPage.evaluate(async () => {
 ok('the toggle command handler flips enabled', toggled.before !== toggled.after, `${toggled.before} -> ${toggled.after}`);
 await cmdPage.close();
 
-const badgePage = await extTab();
-await badgePage.evaluate(() => new Promise(res => chrome.storage.local.set({ wikiweigherUpdated: '1.0.0' }, () => chrome.action.setBadgeText({ text: ' ' }, res))));
-await new Promise(r => setTimeout(r, 500));
-const badgeBefore = await badgePage.evaluate(() => chrome.action.getBadgeText({}));
-ok('an update sets a badge', badgeBefore.trim() === '' && badgeBefore.length > 0, JSON.stringify(badgeBefore));
-
-await badgePage.evaluate(() => document.querySelector('.rb[data-pane="about"]').click());
-await new Promise(r => setTimeout(r, 1500));
-const afterAbout = await badgePage.evaluate(async () => ({
-  badge: await chrome.action.getBadgeText({}),
-  flag: await new Promise(res => chrome.storage.local.get('wikiweigherUpdated', o => res(o.wikiweigherUpdated ?? null)))
-}));
-ok('opening About clears the update flag', afterAbout.flag === null);
-ok('opening About clears the badge', afterAbout.badge === '', JSON.stringify(afterAbout.badge));
-await badgePage.close();
+const tour = await browser.newPage();
+await tour.goto(`chrome-extension://${ID}/src/welcome/welcome.html`);
+const clash = [];
+for (const [width, height] of [[2560, 1300], [1366, 650], [1000, 420], [800, 600], [640, 480], [360, 560], [700, 320]]) {
+  await tour.setViewport({ width, height });
+  await tour.reload();
+  await tour.bringToFront();
+  await new Promise(r => setTimeout(r, 400));
+  await tour.evaluate(() => document.getElementById('hold').click());
+  for (let step = 0; step < 8; step++) {
+    if (step) await tour.keyboard.press('ArrowRight');
+    await new Promise(r => setTimeout(r, 40));
+    clash.push(...await tour.evaluate(where => {
+      const box = n => { const g = document.createRange(); g.selectNodeContents(n); return (n.matches('h1,p') ? g : n).getBoundingClientRect(); };
+      const seen = [...document.querySelectorAll('#keys button,#lead h1,#lead p,.fly,#ringo,#ctl button,#foot button,#count,#cap,#ready button,#ready h1,#ready p')].filter(n => getComputedStyle(n).visibility !== 'hidden' && (n.ownerSVGElement || n).getBoundingClientRect().width > 1).map(n => [n.id || n.textContent.trim().slice(0, 14), box(n)]);
+      return seen.flatMap(([a, r], i) => [
+        ...(r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 ? [`${where} ${a} off screen`] : []),
+        ...seen.slice(i + 1).filter(([, q]) => r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1).map(([b]) => `${where} ${a} over ${b}`)
+      ]);
+    }, `${width}x${height} step ${step}:`));
+  }
+}
+ok('the tutorial fits every window size', !clash.length, clash.slice(0, 5).join('; '));
+await tour.close();
 
 const bootPage = await extTab();
 const banner = await bootPage.evaluate(async () => {

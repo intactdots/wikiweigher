@@ -28,7 +28,7 @@ test('every key referenced in markup exists in the catalogue', () => {
 
 test('every key referenced from script exists in the catalogue', () => {
   for (const file of SCRIPTS) {
-    for (const m of read(file).matchAll(/\bmsg\('([^']+)'\)/g)) {
+    for (const m of read(file).matchAll(/\bmsg\('([^']+)'/g)) {
       assert.ok(catalogue[m[1]], `${file} references missing message "${m[1]}"`);
     }
   }
@@ -55,7 +55,7 @@ test('the store description stays inside the Chrome Web Store limit', () => {
 test('every catalogue entry is actually used somewhere', () => {
   const used = new Set();
   for (const file of MARKUP) for (const key of keysInMarkup(read(file))) used.add(key);
-  for (const file of SCRIPTS) for (const m of read(file).matchAll(/\bmsg\('([^']+)'\)/g)) used.add(m[1]);
+  for (const file of SCRIPTS) for (const m of read(file).matchAll(/\bmsg\('([^']+)'/g)) used.add(m[1]);
   for (const m of read('manifest.json').matchAll(/__MSG_([A-Za-z0-9_]+)__/g)) used.add(m[1]);
   const orphans = Object.keys(catalogue).filter(k => !used.has(k));
   assert.deepEqual(orphans, [], 'unused messages should be removed');
@@ -79,5 +79,15 @@ test('any translation added later covers only known keys', () => {
     for (const key of Object.keys(translated)) {
       assert.ok(catalogue[key], `_locales/${locale} defines unknown message "${key}"`);
     }
+  }
+});
+
+test('every locale translates every settings label and keeps its placeholders', () => {
+  const dir = new URL('_locales/', root);
+  const need = Object.keys(catalogue).filter(k => k !== 'extDesc').sort();
+  for (const locale of readdirSync(dir)) {
+    const messages = JSON.parse(readFileSync(new URL(`${locale}/messages.json`, dir), 'utf8'));
+    assert.deepEqual(Object.keys(messages).filter(k => k !== 'extDesc').sort(), need, locale);
+    for (const key of need) assert.deepEqual((messages[key].message.match(/\$\d/g) || []).sort(), (catalogue[key].message.match(/\$\d/g) || []).sort(), `${locale} ${key}`);
   }
 });

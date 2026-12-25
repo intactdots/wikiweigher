@@ -33,25 +33,16 @@
     "message": "Nhiều nguồn nhất"
   },
   "completeness": {
-    "message": "Mức độ đầy đủ"
-  },
-  "depthEssential": {
-    "message": "Cơ bản"
-  },
-  "depthStandard": {
-    "message": "Tiêu chuẩn"
-  },
-  "depthThorough": {
-    "message": "Kỹ lưỡng"
+    "message": "Số ngôn ngữ cần đo"
   },
   "fineWeight": {
-    "message": "Trọng số tinh chỉnh"
+    "message": "Tỷ lệ chính xác"
   },
   "axisSources": {
     "message": "Nguồn"
   },
   "axisDepth": {
-    "message": "Độ sâu"
+    "message": "Độ dài"
   },
   "theme": {
     "message": "Giao diện"
@@ -80,8 +71,14 @@
   "showOnArticles": {
     "message": "Hiện trên bài viết Wikipedia"
   },
-  "allSettings": {
-    "message": "Tất cả cài đặt"
+  "menuSettings": {
+    "message": "Cài đặt"
+  },
+  "menuTutorial": {
+    "message": "Hướng dẫn"
+  },
+  "mailByHand": {
+    "message": "Không có ứng dụng thư? Gửi tệp đến:"
   },
   "reportBug": {
     "message": "Báo lỗi"
@@ -122,13 +119,121 @@
   "rateIt": {
     "message": "Đánh giá"
   },
-  "sourceAndIssues": {
-    "message": "Mã nguồn và vấn đề"
-  },
   "whatsNew": {
     "message": "Có gì mới"
   },
   "whatGetsSent": {
-    "message": "Những gì được gửi"
+    "message": "Xem nội dung tệp"
+  },
+  "cmdOpenPopup": {
+    "message": "Mở bảng Wikiweigher"
+  },
+  "cmdToggle": {
+    "message": "Bật hoặc tắt Wikiweigher"
+  },
+  "weightAria": {
+    "message": "Độ dài so với nguồn"
+  },
+  "ssRanking": {
+    "message": "Cách Wikiweigher chọn ngôn ngữ tốt nhất."
+  },
+  "ssDisplay": {
+    "message": "Giao diện, màu nhấn và ngôn ngữ thẻ."
+  },
+  "ssReading": {
+    "message": "Ngôn ngữ bạn đọc và nơi thẻ xuất hiện."
+  },
+  "ssSupport": {
+    "message": "Chuyện gì xảy ra ở lần chạy gần nhất và cách báo sự cố."
+  },
+  "ssAbout": {
+    "message": "Phiên bản, liên kết và có gì mới."
+  },
+  "noteCompleteness": {
+    "message": "Số phiên bản ngôn ngữ được đếm chính xác. Càng nhiều càng lâu."
+  },
+  "noteCardLanguage": {
+    "message": "Ngôn ngữ của các nhãn trên thẻ."
+  },
+  "noteLanguagesYouRead": {
+    "message": "Nếu phiên bản tốt nhất bằng ngôn ngữ khác, thẻ sẽ gợi ý bản dịch."
+  },
+  "noteDrag": {
+    "message": "Kéo phần đầu thẻ để di chuyển - thẻ sẽ nhớ vị trí bạn đặt."
+  },
+  "noteReportPrivacy": {
+    "message": "Không có địa chỉ trang hay lịch sử đọc. Tệp cho GitHub cũng bỏ tên bài viết."
+  },
+  "noteSettingsData": {
+    "message": "Khi nhập, mọi giá trị được kiểm tra trước khi áp dụng."
+  },
+  "confirmReset": {
+    "message": "Đặt lại mọi cài đặt Wikiweigher về mặc định?"
+  },
+  "msgExported": {
+    "message": "Đã xuất"
+  },
+  "msgImported": {
+    "message": "Đã nhập"
+  },
+  "msgReset": {
+    "message": "Đã đặt lại mặc định"
+  },
+  "msgBadFile": {
+    "message": "Tệp cài đặt không hợp lệ"
+  },
+  "msgNoClipboard": {
+    "message": "Không truy cập được bộ nhớ tạm"
+  },
+  "noteReportPick": {
+    "message": "Chúng tôi lưu một tệp báo cáo. Bạn đính kèm tệp đó."
+  },
+  "wayGithub": {
+    "message": "Tạo issue trên GitHub"
+  },
+  "wayGithubNote": {
+    "message": "Công khai: mọi người đều xem được báo cáo và tệp. Cần tài khoản GitHub."
+  },
+  "wayEmail": {
+    "message": "Gửi email cho chúng tôi"
+  },
+  "wayEmailNote": {
+    "message": "Riêng tư. Không cần tài khoản."
+  },
+  "cardLangAuto": {
+    "message": "Tự động - ngôn ngữ trình duyệt"
+  },
+  "aboutBlurb": {
+    "message": "Tìm ngôn ngữ trình bày bài viết Wikipedia của bạn đầy đủ nhất."
+  },
+  "weightMix": {
+    "message": "$1% độ dài / $2% nguồn"
+  },
+  "addLanguage": {
+    "message": "Thêm ngôn ngữ"
+  },
+  "removeLanguage": {
+    "message": "Xóa $1"
+  },
+  "preview": {
+    "message": "Xem trước"
+  },
+  "reportSaved": {
+    "message": "Đã lưu báo cáo"
+  },
+  "attachMail": {
+    "message": "Kéo tệp từ thư mục Tải xuống vào email rồi gửi."
+  },
+  "attachIssue": {
+    "message": "Kéo tệp từ thư mục Tải xuống vào biểu mẫu rồi gửi."
+  },
+  "sourceCode": {
+    "message": "Mã nguồn"
+  },
+  "madeBy": {
+    "message": "Tạo bởi"
+  },
+  "slogan": {
+    "message": "Không có công cụ của chúng tôi, cuộc sống vẫn ổn. Chỉ là kém vui hơn."
   }
 }

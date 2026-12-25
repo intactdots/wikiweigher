@@ -7,7 +7,7 @@ const results = [];
 const ok = (name, pass, note = '') => { results.push({ name, pass, note }); console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${note ? '  | ' + note : ''}`); };
 
 const browser = await puppeteer.launch({
-  headless: false,
+  headless: true,
   protocolTimeout: 300000,
   args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-first-run', '--no-default-browser-check', '--window-size=1500,1300']
 });
@@ -41,8 +41,8 @@ await waitReady(p1);
 const base = await shadow(p1, sr => ({
   card: !!sr?.querySelector('.cx-card'),
   rows: sr.querySelectorAll('.cx-row').length,
-  exactRows: [...sr.querySelectorAll('.cx-row-stat')].filter(s => !s.textContent.includes('~')).length,
-  estRows: [...sr.querySelectorAll('.cx-row-stat')].filter(s => s.textContent.includes('~')).length,
+  exactRows: [...sr.querySelectorAll('.cx-row')].filter(r => !r.textContent.includes('…')).length,
+  estRows: [...sr.querySelectorAll('.cx-row')].filter(r => r.textContent.includes('…')).length,
   bestLabel: sr.querySelector('.cx-best-label')?.textContent || '',
   bestName: sr.querySelector('.cx-best-name')?.textContent || '',
   youChip: !!sr.querySelector('.cx-best .cx-you'),
@@ -64,7 +64,7 @@ ok('column header present', /language/i.test(base.colhead) && /words/i.test(base
 ok('footer shows total langs', /in \d+ languages/i.test(base.foot), base.foot);
 
 const rowLang = await shadow(p1, sr => {
-  const r = [...sr.querySelectorAll('.cx-row')].find(x => !x.classList.contains('cx-current') && !x.querySelector('.cx-row-stat')?.textContent.includes('~'));
+  const r = [...sr.querySelectorAll('.cx-row')].find(x => !x.classList.contains('cx-current') && !x.textContent.includes('…'));
   return r ? r.dataset.lang : null;
 });
 const beforeTargets = (await browser.targets()).length;
@@ -120,7 +120,7 @@ await p2.goto('https://en.wikipedia.org/wiki/Photosynthesis', { waitUntil: 'domc
 await waitReady(p2);
 const dw = await shadow(p2, sr => ({
   bestName: sr.querySelector('.cx-best-name')?.textContent || '',
-  bestEn: sr.querySelector('.cx-best-en')?.textContent || '',
+  bestEn: sr.querySelector('.cx-best-own')?.textContent || '',
   open: !!sr.querySelector('.cx-open'),
   translate: !!sr.querySelector('.cx-translate'),
   reason: sr.querySelector('.cx-best-reason')?.textContent || '',
@@ -149,8 +149,7 @@ await p4.goto('https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B
 await new Promise(r => setTimeout(r, 2500));
 await waitReady(p4).catch(async () => { await new Promise(r => setTimeout(r, 2000)); await waitReady(p4); });
 const rtl = await shadow(p4, sr => ({ dir: sr.querySelector('.cx-card')?.getAttribute('dir'), label: sr.querySelector('.cx-best-label')?.textContent || '' }));
-ok('RTL card on ar.wikipedia', rtl.dir === 'rtl', `dir=${rtl.dir} label=${rtl.label}`);
-ok('arabic i18n labels', /[؀-ۿ]/.test(rtl.label), rtl.label);
+ok('card keeps the browser language on ar.wikipedia', rtl.dir === 'ltr' && /best|good/i.test(rtl.label), `dir=${rtl.dir} label=${rtl.label}`);
 ok('no page errors on Cairo-ar', p4.errors.length === 0, p4.errors.join(' ; '));
 await p4.close();
 
@@ -158,7 +157,7 @@ const p5 = await freshPage();
 await p5.goto('https://de.wikipedia.org/wiki/Photosynthese', { waitUntil: 'domcontentloaded', timeout: 60000 });
 await waitReady(p5);
 const de = await shadow(p5, sr => ({ label: sr.querySelector('.cx-best-label')?.textContent || '', col: sr.querySelector('.cx-colhead')?.textContent || '' }));
-ok('german i18n labels', /BESTEN|BESTE/i.test(de.label) || /Wörter/i.test(de.col), `${de.label} | ${de.col}`);
+ok('card keeps the browser language on de.wikipedia', /Words/.test(de.col), `${de.label} | ${de.col}`);
 ok('no page errors on de', p5.errors.length === 0, p5.errors.join(' ; '));
 await p5.close();
 

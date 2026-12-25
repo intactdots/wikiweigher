@@ -19,9 +19,19 @@ It measures the leading language versions of the article you are on and names th
 
 </div>
 
-![Wikiweigher on the English article for the Chernobyl disaster: the French version ranked best overall at 15k prose words and 233 references, with the English version placed fifth at 11k words and 212 references](store/screenshots/1-best-overall.png)
+![Wikiweigher on the English article for Onigiri: the Japanese version ranked best overall and best sourced at 5.3k words and 116 references, with the English version second at 1.4k words and 23 references](store/screenshots-1.1.0/1-best-version.png)
 
-<div align="center"><sub>A real run on the English article for the Chernobyl disaster, one of 111 language versions. French leads on both length and references; the English article places fifth. Rows are ordered on prose length and sourcing together, so the longest article is not always first.</sub></div>
+<div align="center"><sub>A real run on the English article for Onigiri, one of 50 language versions. Japanese leads on both length and references; the English article is second. Rows are ordered on length and sourcing together, so the longest article is not always first.</sub></div>
+
+**An article can exist in more than 200 languages, and nobody has time to compare them.** Wikiweigher does it in seconds.
+
+<div align="center">
+
+[<img src="store/film-poster.jpg" width="720" alt="Watch the 54 second film: Wikiweigher compares the words and sources of the German article on the Eiffel Tower">](https://github.com/intactdots/wikiweigher/releases/download/v1.1.0/wikiweigher-1.1.0.mp4)
+
+<sub>Watch the film (54 seconds, with sound). [Film credits](store/VIDEO-CREDITS.md)</sub>
+
+</div>
 
 ---
 
@@ -32,9 +42,9 @@ It measures the leading language versions of the article you are on and names th
 
 | | |
 |---|---|
-| **Size** | 281 KB packaged, no runtime dependencies |
-| **Needs** | Chrome or any Chromium browser |
-| **Tested** | 161 unit tests, plus nine browser sweeps against live Wikipedia |
+| **Size** | About 620 KB packaged, no runtime dependencies |
+| **Needs** | Chrome, any Chromium browser, or Firefox |
+| **Tested** | 187 unit tests, plus nine browser sweeps against live Wikipedia |
 
 ## What it measures
 
@@ -43,23 +53,24 @@ It measures the leading language versions of the article you are on and names th
 | Prose words, references excluded | An article padded with citations should not outrank one with more to say |
 | Reference count | Length and sourcing are different virtues, so they are scored separately |
 | Featured and Good badges | A community quality judgement, capped at 5% of the score: enough to settle a near-tie, not enough to overturn a clear gap |
-| Verbosity factor | Vietnamese needs 1.35 words where English needs 1, Korean 0.70; without this, verbose languages win by default |
+| Verbosity factor | Vietnamese needs 1.44 words where English needs 1, Korean 0.67; without this, verbose languages win by default |
 
-Depth and references are weighted 50/50 by default. You can move the slider, or pick Most
+Length and references are weighted 50/50 by default. You can move the slider, or pick Most
 complete or Best sourced.
 
-The verbosity factors are measured against the Universal Declaration of Human Rights, which
-exists in every language with identical content.
+The verbosity factors are measured against the Universal Declaration of Human Rights, the same
+text in every language. They cover 220 languages. The rest, mostly very small Wikipedias, are
+counted as they are.
 
 ## Install
 
 | Browser | Install from | Status |
 | --- | --- | --- |
-| <img src="docs/browsers/chrome.svg" width="18" height="18" alt="Chrome"> Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Published, v1.0.0 |
-| <img src="docs/browsers/firefox.svg" width="18" height="18" alt="Firefox"> Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/wikiweigher/) | Published, v1.0.0 |
-| <img src="docs/browsers/edge.svg" width="18" height="18" alt="Edge"> Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works after allowing extensions from other stores |
-| <img src="docs/browsers/brave.svg" width="18" height="18" alt="Brave"> Brave, <img src="docs/browsers/vivaldi.svg" width="18" height="18" alt="Vivaldi"> Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works as is |
-| <img src="docs/browsers/opera.svg" width="18" height="18" alt="Opera"> Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Needs Opera's Install Chrome Extensions add-on |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Published |
+| Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/wikiweigher/) | Published |
+| Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works after allowing extensions from other stores |
+| Brave, Vivaldi | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Works as is |
+| Opera | [Chrome Web Store](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja) | Needs Opera's Install Chrome Extensions add-on |
 
 Or build it yourself:
 
@@ -74,11 +85,12 @@ languages.
 
 ## When something breaks
 
-The card says what failed and offers Retry and Report. **Report** shows you the diagnostics
-in full, then lets you either open a prefilled GitHub issue or send the same report by
-email if you would rather not have a GitHub account. Either way it carries the wiki
-hostname, the article, your browser and system, the settings you changed, and any console
-errors the extension saw. Never the full page address, never your history.
+The card says what failed and offers Retry and Report. **Report a bug** saves one file on your
+computer, and you attach it to an email or to a GitHub issue. You can read it first. It holds
+your browser and system, the settings you changed, and what the extension did on its last runs.
+GitHub issues are public, so that file leaves out the article's name; the form has its own field
+for it, which you can clear. Never the full page address, never your history. Details are in the
+[privacy policy](store/PRIVACY.md).
 
 ## What it cannot do
 
@@ -97,10 +109,9 @@ reading, with references removed from the count and every figure shown next to t
 Wikiweigher is an independent, unofficial extension. It is not affiliated with, endorsed by,
 or sponsored by the Wikimedia Foundation.
 
-Browser logos are trademarks of their respective owners and appear here only to identify the
-browsers Wikiweigher runs in. Files from Wikimedia Commons: Chrome (Google) and Opera (Opera)
-public domain, Edge (Microsoft Corporation) MIT, Firefox (Mozilla Corporation) and Brave
-(Brave Software, Inc.) MPL-2.0, Vivaldi (Vivaldi Technologies)
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Pictures show Wikipedia articles, written by Wikipedia contributors and licensed
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Photographers and sources are in
+[NOTICE.txt](store/screenshots-1.1.0/NOTICE.txt). Browser names are trademarks of their owners
+and only show where Wikiweigher works.
 
 [Contributing](CONTRIBUTING.md) &middot; [Security](SECURITY.md) &middot; Apache-2.0, &copy; 2026 Intactdots

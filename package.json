@@ -1,6 +1,6 @@
 {
   "name": "wikiweigher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Ranks the same Wikipedia article across languages by prose depth (excluding references) and number of references, and recommends the best one to read.",
@@ -10,7 +10,7 @@
     "version-check": "node scripts/version-check.mjs",
     "package": "npm run build && node scripts/package.mjs",
     "test": "npm run test:unit",
-    "test:unit": "node --test test/rate.test.js test/rateBanner.test.js test/wordcount.test.js test/scorer.test.js test/verbosity.test.js test/prose.test.js test/wikidata.test.js test/languageIndex.test.js test/cache.test.js test/schema.test.js test/settings.test.js test/layout.test.js test/migrate.test.js test/articleContext.test.js test/depthAnalyzer.test.js test/model.test.js test/card.test.js test/cardError.test.js test/diagnostics.test.js test/report.test.js test/locales.test.js",
+    "test:unit": "node --test test/api.test.js test/rate.test.js test/rateBanner.test.js test/wordcount.test.js test/scorer.test.js test/verbosity.test.js test/prose.test.js test/wikidata.test.js test/languageIndex.test.js test/cache.test.js test/schema.test.js test/settings.test.js test/layout.test.js test/migrate.test.js test/articleContext.test.js test/depthAnalyzer.test.js test/model.test.js test/card.test.js test/cardError.test.js test/diagnostics.test.js test/report.test.js test/locales.test.js",
     "test:live": "node --test test/live.test.js",
     "test:browser": "node pptr-test.mjs",
     "test:ux": "node pptr-uxsweep.mjs",
