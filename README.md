@@ -3,7 +3,7 @@
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="store/logo-dark.svg">
-    <img src="store/logo-light.svg" width="392" alt="Wikiweigher">
+    <img src="store/logo-light.svg" width="312" alt="Wikiweigher">
   </picture>
 </h1>
 
@@ -13,9 +13,18 @@ It measures the leading language versions of the article you are on and names th
 [![CI](https://github.com/intactdots/wikiweigher/actions/workflows/ci.yml/badge.svg)](https://github.com/intactdots/wikiweigher/actions/workflows/ci.yml)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/liepeplciapidcddoaihbemdhgijceja?label=chrome&color=blue)](https://chromewebstore.google.com/detail/liepeplciapidcddoaihbemdhgijceja)
 [![Firefox Add-ons](https://img.shields.io/amo/v/wikiweigher?label=firefox&color=blue)](https://addons.mozilla.org/firefox/addon/wikiweigher/)
+[![Film](https://img.shields.io/badge/film-watch-blue)](https://www.youtube.com/watch?v=vODv6vl2FhA)
 [![Changelog](https://img.shields.io/badge/changelog-read-blue)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Dependencies](https://img.shields.io/badge/runtime%20dependencies-none-blue)](package.json)
+
+</div>
+
+<div align="center">
+
+[<img src="store/film-poster.jpg" width="720" alt="Watch the film on YouTube, 1 minute 7 seconds: which language has the best Wikipedia article?">](https://www.youtube.com/watch?v=vODv6vl2FhA)
+
+<sub>[Watch the film on YouTube](https://www.youtube.com/watch?v=vODv6vl2FhA) (1:07, with sound). [Film credits](store/VIDEO-CREDITS.md)</sub>
 
 </div>
 
@@ -24,14 +33,6 @@ It measures the leading language versions of the article you are on and names th
 <div align="center"><sub>A real run on the English article for Onigiri, one of 50 language versions. Japanese leads on both length and references; the English article is second. Rows are ordered on length and sourcing together, so the longest article is not always first.</sub></div>
 
 **An article can exist in more than 200 languages, and nobody has time to compare them.** Wikiweigher does it in seconds.
-
-<div align="center">
-
-[<img src="store/film-poster.jpg" width="720" alt="Watch the 54 second film: Wikiweigher compares the words and sources of the German article on the Eiffel Tower">](https://github.com/intactdots/wikiweigher/releases/download/v1.1.0/wikiweigher-1.1.0.mp4)
-
-<sub>Watch the film (54 seconds, with sound). [Film credits](store/VIDEO-CREDITS.md)</sub>
-
-</div>
 
 ---
 
