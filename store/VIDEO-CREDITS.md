@@ -4,7 +4,7 @@
 - **Eiffel Tower photo:** [Benh Lieu Song](https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg), public domain.
 - **Numbers:** measured with Wikiweigher 1.1.0 at its default settings on 25 December 2026. Articles change, so today's numbers may differ.
 - **Voice:** computer-generated with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M).
-- **Sound effects (all CC0):** page flips by [StarNinjas](https://opengameart.org/content/10-book-page-flips), cards and impact by [Kenney](https://kenney.nl), mouse click by [Darklanlan](https://commons.wikimedia.org/wiki/File:Computer_mouse_double_click.ogg).
+- **Sound effects (all CC0):** page flips by [StarNinjas](https://opengameart.org/content/10-book-page-flips), cards and impact by [Kenney](https://kenney.nl), mouse click by [Darklanlan](https://commons.wikimedia.org/wiki/File:Computer_mouse_double_click.ogg), closing notes from recordings by [Versilian Studios](https://github.com/sgossner/VCSL).
 - **Made with:** [Remotion](https://www.remotion.dev).
 
 Wikiweigher is an independent, unofficial extension. It is not affiliated with, endorsed by, or sponsored by the Wikimedia Foundation. Browser names are trademarks of their owners and only show where Wikiweigher works.
